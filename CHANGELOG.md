@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Refactor
+
+- Quest Management refactor
+  - Made code more readable and safe
+  - Extracted reusable inputs into components
+  - Moved mutations into custom hooks.
+
 ## [0.2.0] - 2026-11-26
 
 ### Added
