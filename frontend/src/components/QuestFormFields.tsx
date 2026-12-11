@@ -37,7 +37,7 @@ export function QuestFormFields({
         Description:
         <textarea
           value={description}
-          onChange={(event) => onTitleChange(event.target.value)}
+          onChange={(event) => onDescriptionChange(event.target.value)}
           disabled={disabled}
         />
       </label>
