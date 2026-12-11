@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { fetchQuests } from "../api/quests";
 import Column from "../styles/layout/Column";
-import { QuestForm } from "../components/QuestForm";
+import { CreateQuestForm } from "../components/CreateQuestForm";
 import { QuestCard } from "../components/QuestCard";
 import { Modal } from "../components/ui/Modal";
 
@@ -35,7 +35,7 @@ function RouteComponent() {
 
   return (
     <Column gap='2rem' align='center' justify='center'>
-      <QuestForm />
+      <CreateQuestForm />
       <h1>Test Quests</h1>
 
       <button onClick={() => setIsModalOpen(true)}>Open Modal</button>

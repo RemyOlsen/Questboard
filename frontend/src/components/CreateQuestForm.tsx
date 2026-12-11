@@ -4,7 +4,7 @@ import { QuestFormFields } from "./QuestFormFields";
 import { useCreateQuest } from "../hooks/useCreateQuest";
 import type { CreateQuestRequest } from "../types/quest";
 
-export function QuestForm() {
+export function CreateQuestForm() {
   const [createForm, setCreateForm] = useState<CreateQuestRequest>({
     title: "",
     description: "",
