@@ -158,7 +158,7 @@ export function QuestCard({ quest }: QuestCardProps) {
                 <button
                   key='edit'
                   type='button'
-                  disabled={isConfirmingDelete}
+                  disabled={isBusy || isConfirmingDelete}
                   onClick={handleStartEdit}
                 >
                   Edit

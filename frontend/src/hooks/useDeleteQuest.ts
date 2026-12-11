@@ -6,6 +6,7 @@ export function useDeleteQuest() {
 
   return useMutation({
     mutationFn: deleteQuest,
+
     onSuccess: () => {
       return queryClient.invalidateQueries({
         queryKey: ["quests"],
