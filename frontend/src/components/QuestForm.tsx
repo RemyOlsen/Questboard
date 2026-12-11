@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createQuest } from "../api/quests";
+import { QuestFormFields } from "./QuestFormFields";
 
 export function QuestForm() {
   const [title, setTitle] = useState("");
@@ -37,38 +38,16 @@ export function QuestForm() {
   return (
     <form onSubmit={handleSubmit}>
       <h2>Create Quest</h2>
-      <label>
-        Title:
-        <input
-          type='text'
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          required
-        />
-      </label>
 
-      <br />
-
-      <label>
-        Description
-        <textarea
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-      </label>
-
-      <br />
-
-      <label>
-        XP Reward:
-        <input
-          type='number'
-          value={xpReward}
-          onChange={(event) => setXpReward(Number(event.target.value))}
-          min={1}
-          required
-        />
-      </label>
+      <QuestFormFields
+        title={title}
+        description={description}
+        xpReward={xpReward}
+        onTitleChange={setTitle}
+        onDescriptionChange={setDescription}
+        onXpRewardChange={setXpReward}
+        disabled={mutation.isPending}
+      />
 
       <br />
 
