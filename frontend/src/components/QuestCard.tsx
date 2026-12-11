@@ -2,6 +2,7 @@ import styled from "styled-components";
 import type { Quest, UpdateQuestRequest } from "../types/quest";
 import Column from "../styles/layout/Column";
 import Row from "../styles/layout/Row";
+import { QuestFormFields } from "./QuestFormFields";
 import { useState, type SubmitEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteQuest, updateQuest } from "../api/quests";
@@ -15,17 +16,24 @@ interface QuestCardProps {
       const quest = props.quest;
     }
 */
-export function QuestCard({ quest }: QuestCardProps) {
-  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
 
-  const [titleEdit, setTitleEdit] = useState("");
-  const [descriptionEdit, setDescriptionEdit] = useState("");
-  const [xpRewardEdit, setXpRewardEdit] = useState(0);
+type QuestCardMode = "view" | "edit" | "delete";
+
+export function QuestCard({ quest }: QuestCardProps) {
+  const [mode, setMode] = useState<QuestCardMode>("view");
+
+  const isEditing = mode === "edit";
+  const isConfirmingDelete = mode === "delete";
+
+  const [editForm, setEditForm] = useState<UpdateQuestRequest>({
+    title: quest.title,
+    description: quest.description,
+    xpReward: quest.xpReward,
+  });
 
   const queryClient = useQueryClient();
 
-  const mutation = useMutation({
+  const deleteMutation = useMutation({
     mutationFn: deleteQuest,
     onSuccess: () => {
       return queryClient.invalidateQueries({
@@ -34,7 +42,7 @@ export function QuestCard({ quest }: QuestCardProps) {
     },
   });
 
-  const mutationEdit = useMutation({
+  const updateMutation = useMutation({
     mutationFn: (updatedQuest: UpdateQuestRequest) =>
       updateQuest(quest.id, updatedQuest),
     onSuccess: async () => {
@@ -42,20 +50,51 @@ export function QuestCard({ quest }: QuestCardProps) {
         queryKey: ["quests"],
       });
 
-      setIsEditing(false);
+      setMode("view");
     },
   });
 
+  const isBusy = deleteMutation.isPending || updateMutation.isPending;
+
+  // Fills the inputs with the values
+  function handleStartEdit() {
+    updateMutation.reset();
+
+    setEditForm({
+      title: quest.title,
+      description: quest.description,
+      xpReward: quest.xpReward,
+    });
+
+    setMode("edit");
+  }
+
+  // Press the delete button
+  function handleStartDelete() {
+    deleteMutation.reset();
+    setMode("delete");
+  }
+
+  // Pressing Yes
+  function handleConfirmDelete() {
+    deleteMutation.mutate(quest.id);
+    setMode("view");
+  }
+
+  // Pressing Cancel / No
+  function handleCancel() {
+    setMode("view");
+  }
+
+  // Submitting the edits
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!isEditing || mutationEdit.isPending) return;
+    setMode("view");
 
-    mutationEdit.mutate({
-      title: titleEdit,
-      description: descriptionEdit,
-      xpReward: xpRewardEdit,
-    });
+    if (!isEditing || isBusy) return;
+
+    updateMutation.mutate(editForm);
   }
 
   return (
@@ -71,10 +110,15 @@ export function QuestCard({ quest }: QuestCardProps) {
                 <br />
                 <input
                   type='text'
-                  value={titleEdit}
-                  onChange={(event) => setTitleEdit(event.target.value)}
+                  value={editForm.title}
+                  onChange={(event) =>
+                    setEditForm((prev) => ({
+                      ...prev,
+                      title: event.target.value,
+                    }))
+                  }
                   placeholder={quest.title}
-                  disabled={mutationEdit.isPending}
+                  disabled={isBusy}
                   required
                 />
               </label>
@@ -96,10 +140,15 @@ export function QuestCard({ quest }: QuestCardProps) {
                   Description
                   <br />
                   <textarea
-                    value={descriptionEdit}
-                    onChange={(event) => setDescriptionEdit(event.target.value)}
+                    value={editForm.description}
+                    onChange={(event) =>
+                      setEditForm((prev) => ({
+                        ...prev,
+                        description: event.target.value,
+                      }))
+                    }
                     placeholder={quest.description}
-                    disabled={mutationEdit.isPending}
+                    disabled={isBusy}
                   />
                 </label>
                 <label>
@@ -107,13 +156,16 @@ export function QuestCard({ quest }: QuestCardProps) {
                   <br />
                   <input
                     type='number'
-                    value={xpRewardEdit}
+                    value={editForm.xpReward}
                     onChange={(event) =>
-                      setXpRewardEdit(Number(event.target.value))
+                      setEditForm((prev) => ({
+                        ...prev,
+                        xpReward: Number(event.target.value),
+                      }))
                     }
                     placeholder={quest.xpReward.toString()}
                     min={1}
-                    disabled={mutationEdit.isPending}
+                    disabled={isBusy}
                     required
                   />
                 </label>
@@ -128,38 +180,22 @@ export function QuestCard({ quest }: QuestCardProps) {
                 <button
                   key='edit'
                   type='button'
-                  disabled={
-                    mutationEdit.isPending ||
-                    mutation.isPending ||
-                    isConfirmingDelete
-                  }
-                  onClick={() => {
-                    mutationEdit.reset();
-                    setIsEditing(true);
-                    setTitleEdit(quest.title);
-                    setDescriptionEdit(quest.description);
-                    setXpRewardEdit(quest.xpReward);
-                  }}
+                  disabled={isConfirmingDelete}
+                  onClick={handleStartEdit}
                 >
                   Edit
                 </button>
               ) : (
                 <>
-                  <button
-                    key='save'
-                    type='submit'
-                    disabled={mutationEdit.isPending}
-                  >
-                    {mutationEdit.isPending ? "Saving..." : "Save"}
+                  <button key='save' type='submit' disabled={isBusy}>
+                    {isBusy ? "Saving..." : "Save"}
                   </button>
 
                   <button
                     key='cancel'
                     type='button'
-                    disabled={mutationEdit.isPending}
-                    onClick={() => {
-                      setIsEditing(false);
-                    }}
+                    disabled={isBusy}
+                    onClick={handleCancel}
                   >
                     Cancel
                   </button>
@@ -170,34 +206,24 @@ export function QuestCard({ quest }: QuestCardProps) {
               {!isConfirmingDelete ? (
                 <button
                   type='button'
-                  onClick={() => {
-                    mutation.reset();
-                    setIsConfirmingDelete(true);
-                  }}
-                  disabled={
-                    mutation.isPending || mutationEdit.isPending || isEditing
-                  }
+                  onClick={handleStartDelete}
+                  disabled={isBusy || isEditing}
                 >
-                  {mutation.isPending ? "Deleting..." : "Delete"}
+                  {isBusy ? "Deleting..." : "Delete"}
                 </button>
               ) : (
                 <>
                   <button
                     type='button'
-                    onClick={() => {
-                      mutation.mutate(quest.id);
-                      setIsConfirmingDelete(false);
-                    }}
-                    disabled={
-                      mutation.isPending || mutationEdit.isPending || isEditing
-                    }
+                    onClick={handleConfirmDelete}
+                    disabled={isBusy}
                   >
                     Yes
                   </button>
                   <button
                     type='button'
-                    onClick={() => setIsConfirmingDelete(false)}
-                    disabled={mutation.isPending}
+                    onClick={handleCancel}
+                    disabled={isBusy}
                   >
                     No
                   </button>
@@ -208,8 +234,8 @@ export function QuestCard({ quest }: QuestCardProps) {
         </Row>
       </form>
       <ErrorMessage role='alert'>
-        {mutation.isError && mutation.error.message}
-        {mutationEdit.isError && mutationEdit.error.message}
+        {deleteMutation.isError && deleteMutation.error.message}
+        {updateMutation.isError && updateMutation.error.message}
       </ErrorMessage>
     </CardContainer>
   );
