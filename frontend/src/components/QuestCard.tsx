@@ -2,21 +2,13 @@ import styled from "styled-components";
 import type { Quest, UpdateQuestRequest } from "../types/quest";
 import Column from "../styles/layout/Column";
 import Row from "../styles/layout/Row";
-import { QuestFormFields } from "./QuestFormFields";
 import { useState, type SubmitEvent } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteQuest, updateQuest } from "../api/quests";
+import { useUpdateQuest } from "../hooks/useUpdateQuest";
+import { useDeleteQuest } from "../hooks/useDeleteQuest";
 
 interface QuestCardProps {
   quest: Quest;
 }
-
-/* Equevalent to:
-    export function QuestCard(props: QuestCardProps) {
-      const quest = props.quest;
-    }
-*/
-
 type QuestCardMode = "view" | "edit" | "delete";
 
 export function QuestCard({ quest }: QuestCardProps) {
@@ -31,30 +23,13 @@ export function QuestCard({ quest }: QuestCardProps) {
     xpReward: quest.xpReward,
   });
 
-  const queryClient = useQueryClient();
-
-  const deleteMutation = useMutation({
-    mutationFn: deleteQuest,
-    onSuccess: () => {
-      return queryClient.invalidateQueries({
-        queryKey: ["quests"],
-      });
-    },
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: (updatedQuest: UpdateQuestRequest) =>
-      updateQuest(quest.id, updatedQuest),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["quests"],
-      });
-
-      setMode("view");
-    },
-  });
+  //# Hooks
+  const updateMutation = useUpdateQuest(quest.id);
+  const deleteMutation = useDeleteQuest();
 
   const isBusy = deleteMutation.isPending || updateMutation.isPending;
+
+  //# Handlers
 
   // Fills the inputs with the values
   function handleStartEdit() {
@@ -90,11 +65,14 @@ export function QuestCard({ quest }: QuestCardProps) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    setMode("view");
-
     if (!isEditing || isBusy) return;
 
-    updateMutation.mutate(editForm);
+    updateMutation.mutate(editForm, {
+      // Additional callback to onSuccess to setMode("view")
+      onSuccess: () => {
+        setMode("view");
+      },
+    });
   }
 
   return (
@@ -209,7 +187,7 @@ export function QuestCard({ quest }: QuestCardProps) {
                   onClick={handleStartDelete}
                   disabled={isBusy || isEditing}
                 >
-                  {isBusy ? "Deleting..." : "Delete"}
+                  {deleteMutation.isPending ? "Deleting..." : "Delete"}
                 </button>
               ) : (
                 <>
