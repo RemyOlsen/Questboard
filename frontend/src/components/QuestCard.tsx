@@ -1,10 +1,12 @@
 import styled from "styled-components";
-import type { Quest, UpdateQuestRequest } from "../types/quest";
+import type { Quest } from "../types/quest";
 import Column from "../styles/layout/Column";
 import Row from "../styles/layout/Row";
-import { useState, type SubmitEvent } from "react";
+import { useState } from "react";
 import { useUpdateQuest } from "../hooks/useUpdateQuest";
 import { useDeleteQuest } from "../hooks/useDeleteQuest";
+import { Modal } from "./ui/Modal";
+import { EditQuestForm } from "./EditQuestForm";
 
 interface QuestCardProps {
   quest: Quest;
@@ -13,34 +15,17 @@ type QuestCardMode = "view" | "edit" | "delete";
 
 export function QuestCard({ quest }: QuestCardProps) {
   const [mode, setMode] = useState<QuestCardMode>("view");
-
   const isEditing = mode === "edit";
   const isConfirmingDelete = mode === "delete";
 
-  const [editForm, setEditForm] = useState<UpdateQuestRequest>({
-    title: quest.title,
-    description: quest.description,
-    xpReward: quest.xpReward,
-  });
-
   //# Hooks
-  const updateMutation = useUpdateQuest(quest.id);
   const deleteMutation = useDeleteQuest();
 
-  const isBusy = deleteMutation.isPending || updateMutation.isPending;
+  const isBusy = deleteMutation.isPending;
 
   //# Handlers
 
-  // Fills the inputs with the values
-  function handleStartEdit() {
-    updateMutation.reset();
-
-    setEditForm({
-      title: quest.title,
-      description: quest.description,
-      xpReward: quest.xpReward,
-    });
-
+  function handleOpenEdit() {
     setMode("edit");
   }
 
@@ -61,160 +46,68 @@ export function QuestCard({ quest }: QuestCardProps) {
     setMode("view");
   }
 
-  // Submitting the edits
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (!isEditing || isBusy) return;
-
-    updateMutation.mutate(editForm, {
-      // Additional callback to onSuccess to setMode("view")
-      onSuccess: () => {
-        setMode("view");
-      },
-    });
-  }
-
   return (
     <CardContainer>
-      <form onSubmit={handleSubmit}>
-        <Row justify='space-between'>
-          {!isEditing ? (
-            <h2>{quest.title}</h2>
-          ) : (
-            <>
-              <label>
-                Title
-                <br />
-                <input
-                  type='text'
-                  value={editForm.title}
-                  onChange={(event) =>
-                    setEditForm((prev) => ({
-                      ...prev,
-                      title: event.target.value,
-                    }))
-                  }
-                  placeholder={quest.title}
-                  disabled={isBusy}
-                  required
-                />
-              </label>
-            </>
-          )}
+      <Row justify='space-between'>
+        <h2>{quest.title}</h2>
+        <h3>#{quest.id}</h3>
+      </Row>
+      <Row justify='space-between'>
+        <Column align='flex-start'>
+          <>
+            <p>{quest.description}</p>
+            <span>+{quest.xpReward} XP</span>
+          </>
+        </Column>
 
-          <h3>#{quest.id}</h3>
-        </Row>
-        <Row justify='space-between'>
-          <Column align='flex-start'>
-            {!isEditing ? (
-              <>
-                <p>{quest.description}</p>
-                <span>+{quest.xpReward} XP</span>
-              </>
+        {/* Buttons */}
+        <Column gap='1rem' align='flex-end'>
+          <Row>
+            <>
+              <button
+                onClick={handleOpenEdit}
+                disabled={isBusy || isConfirmingDelete}
+              >
+                Edit
+              </button>
+            </>
+          </Row>
+          <Row>
+            {!isConfirmingDelete ? (
+              <button
+                type='button'
+                onClick={handleStartDelete}
+                disabled={isBusy || isEditing}
+              >
+                {deleteMutation.isPending ? "Deleting..." : "Delete"}
+              </button>
             ) : (
               <>
-                <label>
-                  Description
-                  <br />
-                  <textarea
-                    value={editForm.description}
-                    onChange={(event) =>
-                      setEditForm((prev) => ({
-                        ...prev,
-                        description: event.target.value,
-                      }))
-                    }
-                    placeholder={quest.description}
-                    disabled={isBusy}
-                  />
-                </label>
-                <label>
-                  XP:
-                  <br />
-                  <input
-                    type='number'
-                    value={editForm.xpReward}
-                    onChange={(event) =>
-                      setEditForm((prev) => ({
-                        ...prev,
-                        xpReward: Number(event.target.value),
-                      }))
-                    }
-                    placeholder={quest.xpReward.toString()}
-                    min={1}
-                    disabled={isBusy}
-                    required
-                  />
-                </label>
+                <button
+                  type='button'
+                  onClick={handleConfirmDelete}
+                  disabled={isBusy}
+                >
+                  Yes
+                </button>
+                <button type='button' onClick={handleCancel} disabled={isBusy}>
+                  No
+                </button>
               </>
             )}
-          </Column>
-
-          {/* Buttons */}
-          <Column gap='1rem' align='flex-end'>
-            <Row>
-              {!isEditing ? (
-                <button
-                  key='edit'
-                  type='button'
-                  disabled={isBusy || isConfirmingDelete}
-                  onClick={handleStartEdit}
-                >
-                  Edit
-                </button>
-              ) : (
-                <>
-                  <button key='save' type='submit' disabled={isBusy}>
-                    {isBusy ? "Saving..." : "Save"}
-                  </button>
-
-                  <button
-                    key='cancel'
-                    type='button'
-                    disabled={isBusy}
-                    onClick={handleCancel}
-                  >
-                    Cancel
-                  </button>
-                </>
-              )}
-            </Row>
-            <Row>
-              {!isConfirmingDelete ? (
-                <button
-                  type='button'
-                  onClick={handleStartDelete}
-                  disabled={isBusy || isEditing}
-                >
-                  {deleteMutation.isPending ? "Deleting..." : "Delete"}
-                </button>
-              ) : (
-                <>
-                  <button
-                    type='button'
-                    onClick={handleConfirmDelete}
-                    disabled={isBusy}
-                  >
-                    Yes
-                  </button>
-                  <button
-                    type='button'
-                    onClick={handleCancel}
-                    disabled={isBusy}
-                  >
-                    No
-                  </button>
-                </>
-              )}
-            </Row>
-          </Column>
-        </Row>
-      </form>
+          </Row>
+        </Column>
+      </Row>
       <ErrorMessage role='alert'>
         {deleteMutation.isError && deleteMutation.error.message}
-        {updateMutation.isError && updateMutation.error.message}
       </ErrorMessage>
+      <Modal
+        isOpen={isEditing}
+        onClose={handleCancel}
+        title={`Editing: #${quest.id} - ${quest.title}`}
+      >
+        {isEditing && <EditQuestForm quest={quest} onSuccess={handleCancel} />}
+      </Modal>
     </CardContainer>
   );
 }
@@ -226,11 +119,6 @@ const CardContainer = styled.article`
   border: 1px solid #444;
   border-radius: 8px;
   padding: 20px;
-
-  h2 {
-    margin-top: 0;
-    margin-right: auto;
-  }
 
   h3 {
     margin-top: 0;

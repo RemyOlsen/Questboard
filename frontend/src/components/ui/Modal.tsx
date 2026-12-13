@@ -44,6 +44,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 }
 
 const DialogContainer = styled.dialog`
+  text-align: left;
   background: #30253a;
   color: white;
   border: 2px solid #51445e;

@@ -1,22 +1,19 @@
+import Column from "../styles/layout/Column";
+
 interface QuestFormFieldProps {
-  title: string;
-  description: string;
-  xpReward: number;
+  values: {
+    title: string;
+    description: string;
+    xpReward: number;
+  };
 
-  onTitleChange: (value: string) => void;
-  onDescriptionChange: (value: string) => void;
-  onXpRewardChange: (value: number) => void;
-
+  onChange: (values: QuestFormFieldProps["values"]) => void;
   disabled?: boolean;
 }
 
 export function QuestFormFields({
-  title,
-  description,
-  xpReward,
-  onTitleChange,
-  onDescriptionChange,
-  onXpRewardChange,
+  values,
+  onChange,
   disabled = false,
 }: QuestFormFieldProps) {
   return (
@@ -25,8 +22,13 @@ export function QuestFormFields({
         Title:
         <input
           type='text'
-          value={title}
-          onChange={(event) => onTitleChange(event.target.value)}
+          value={values.title}
+          onChange={(event) =>
+            onChange({
+              ...values,
+              title: event.target.value,
+            })
+          }
           disabled={disabled}
           required
         />
@@ -36,8 +38,13 @@ export function QuestFormFields({
       <label>
         Description:
         <textarea
-          value={description}
-          onChange={(event) => onDescriptionChange(event.target.value)}
+          value={values.description}
+          onChange={(event) =>
+            onChange({
+              ...values,
+              description: event.target.value,
+            })
+          }
           disabled={disabled}
         />
       </label>
@@ -48,8 +55,13 @@ export function QuestFormFields({
         XP Reward:
         <input
           type='number'
-          value={xpReward}
-          onChange={(event) => onXpRewardChange(Number(event.target.value))}
+          value={values.xpReward}
+          onChange={(event) =>
+            onChange({
+              ...values,
+              xpReward: Number(event.target.value),
+            })
+          }
           disabled={disabled}
           min={1}
           required
