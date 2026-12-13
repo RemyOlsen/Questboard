@@ -1,29 +1,93 @@
 # Questboard
 
-A gamified productivity board combined with an idle game.
+Questboard is a gamified productivity application that combines task and project management with RPG progression and idle game mechanics.
 
-## TechStack
+The goal is to make everyday productivity more engaging by turning tasks into quests, rewarding progress and allowing users to develop their characters through real-world accomplishments.
 
-Will be made using mainly:
+## Project Status
+
+**Early development — Pre-MVP**
+
+Questboard is being developed incrementally, with an initial focus on establishing a functional productivity system before introducing more advanced game mechanics and collaborative features.
+
+## Features
+
+### Implemented
+
+- Create, view, update and delete quests.
+- Persistent quest storage using PostgreSQL.
+- REST API for quest management.
+- Frontend integration with the backend API.
+- Server-state management and caching.
+
+### Planned
+
+- User accounts and authentication.
+- Quest organization and project management.
+- Quest completion and reward systems.
+- Character progression, XP and leveling.
+- Gold, equipment and upgrades.
+- Idle combat and monster encounters.
+- Collaborative projects and team management.
+
+## Technology Stack
 
 ### Frontend
 
-React
-<br>
-Vite
-<br>
-TypeScript
-<br>
-Tanstack Router
-<br>
-Tanstack Query
+- React
+- TypeScript
+- Vite
+- TanStack Router
+- TanStack Query
+- Styled Components
 
 ### Backend
 
-C# / ASP.NET Core
-<br>
-PostgreSQL
+- C#
+- ASP.NET Core Web API
+- Entity Framework Core
+- Npgsql
 
-### Later addition:
+### Database
 
-Angular client
+- PostgreSQL
+
+### Planned Technologies
+
+- Angular
+- Microsoft Azure
+
+## Architecture
+
+Questboard follows a client-server architecture with a separation of responsibilities between the frontend, backend and database.
+
+- **Frontend:** User interface, navigation, user interactions and server-state management.
+- **Backend:** API endpoints, business logic, validation and database access.
+- **Database:** Persistent storage of application data.
+
+Game mechanics and reward calculations will be handled by the backend to maintain consistent application rules and data integrity.
+
+## Development Approach
+
+Questboard is both a long-term personal software project and a practical learning environment for full-stack development.
+
+Development follows an incremental approach, prioritizing functionality, maintainability and a clear understanding of the underlying technologies.
+
+The development workflow includes:
+
+- Feature-based Git branches.
+- Pull requests for integrating changes.
+- Conventional Commits.
+- Separate development and main branches.
+- Incremental feature development and refactoring.
+- Semantic versioning and release documentation.
+
+The project is intended to grow from a manageable MVP into a more comprehensive productivity and gamification platform.
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for version history and notable changes.
+
+## License
+
+See [LICENSE](./LICENSE) for licensing terms.
