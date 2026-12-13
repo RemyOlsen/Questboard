@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Reusable modal dialogs for quest creation and editing.
+
+### Changed
+
+- Replaced the standalone quest creation form with an Add Quest button.
+- Replaced inline quest editing with a dedicated editing dialog.
+
 ### Refactor
 
 - Quest Management refactor
