@@ -4,7 +4,11 @@ import { QuestFormFields } from "./QuestFormFields";
 import { useCreateQuest } from "../hooks/useCreateQuest";
 import type { CreateQuestRequest } from "../types/quest";
 
-export function QuestForm() {
+interface CreateQuestFormProps {
+  onSuccess: () => void;
+}
+
+export function CreateQuestForm({ onSuccess }: CreateQuestFormProps) {
   const [createForm, setCreateForm] = useState<CreateQuestRequest>({
     title: "",
     description: "",
@@ -16,30 +20,18 @@ export function QuestForm() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (createMutation.isPending) return;
+
     createMutation.mutate(createForm, {
-      onSuccess: () => {
-        setCreateForm;
-      },
+      onSuccess,
     });
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Create Quest</h2>
-
       <QuestFormFields
-        title={createForm.title}
-        description={createForm.description}
-        xpReward={createForm.xpReward}
-        onTitleChange={(value) =>
-          setCreateForm((prev) => ({ ...prev, title: value }))
-        }
-        onDescriptionChange={(value) =>
-          setCreateForm((prev) => ({ ...prev, description: value }))
-        }
-        onXpRewardChange={(value) =>
-          setCreateForm((prev) => ({ ...prev, xpReward: value }))
-        }
+        values={createForm}
+        onChange={setCreateForm}
         disabled={createMutation.isPending}
       />
 
@@ -49,7 +41,9 @@ export function QuestForm() {
         {createMutation.isPending ? "Creating..." : "Create Quest"}
       </button>
 
-      {createMutation.isError && <p>{createMutation.error.message}</p>}
+      {createMutation.isError && (
+        <p role='alert'>{createMutation.error.message}</p>
+      )}
     </form>
   );
 }
