@@ -12,7 +12,7 @@ export const Route = createFileRoute("/test")({
 });
 
 function RouteComponent() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const {
     data: quests,
@@ -35,17 +35,20 @@ function RouteComponent() {
 
   return (
     <Column gap='2rem' align='center' justify='center'>
-      <CreateQuestForm />
       <h1>Test Quests</h1>
 
-      <button onClick={() => setIsModalOpen(true)}>Open Modal</button>
+      <button onClick={() => setIsCreateModalOpen(true)}>Add Quest</button>
 
       <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title='Test Modal'
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        title='Create Quest'
       >
-        <p>Hello World</p>
+        {/* Conditional rendering to unmount CreateQuestForm,
+          removes filled fields when modal is closed */}
+        {isCreateModalOpen && (
+          <CreateQuestForm onSuccess={() => setIsCreateModalOpen(false)} />
+        )}
       </Modal>
 
       {quests.map((quest) => (

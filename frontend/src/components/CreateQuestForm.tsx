@@ -4,7 +4,11 @@ import { QuestFormFields } from "./QuestFormFields";
 import { useCreateQuest } from "../hooks/useCreateQuest";
 import type { CreateQuestRequest } from "../types/quest";
 
-export function CreateQuestForm() {
+interface CreateQuestFormProps {
+  onSuccess: () => void;
+}
+
+export function CreateQuestForm({ onSuccess }: CreateQuestFormProps) {
   const [createForm, setCreateForm] = useState<CreateQuestRequest>({
     title: "",
     description: "",
@@ -18,27 +22,40 @@ export function CreateQuestForm() {
 
     createMutation.mutate(createForm, {
       onSuccess: () => {
-        setCreateForm;
+        setCreateForm({
+          title: "",
+          description: "",
+          xpReward: 50,
+        });
+
+        onSuccess();
       },
     });
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Create Quest</h2>
-
       <QuestFormFields
         title={createForm.title}
         description={createForm.description}
         xpReward={createForm.xpReward}
         onTitleChange={(value) =>
-          setCreateForm((prev) => ({ ...prev, title: value }))
+          setCreateForm((prev) => ({
+            ...prev,
+            title: value,
+          }))
         }
         onDescriptionChange={(value) =>
-          setCreateForm((prev) => ({ ...prev, description: value }))
+          setCreateForm((prev) => ({
+            ...prev,
+            description: value,
+          }))
         }
         onXpRewardChange={(value) =>
-          setCreateForm((prev) => ({ ...prev, xpReward: value }))
+          setCreateForm((prev) => ({
+            ...prev,
+            xpReward: value,
+          }))
         }
         disabled={createMutation.isPending}
       />
