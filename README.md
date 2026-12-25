@@ -14,7 +14,7 @@ Questboard is being developed incrementally, with an initial focus on establishi
 
 ### Implemented
 
-- Modal-based quest creation and editing
+- Modal-based quest creation and editing.
 - Input validation and error handling for quest management.
 - Create, view, update and delete quests.
 - Persistent quest storage using PostgreSQL.
