@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styled from "styled-components";
+import Button from "./Button";
 
 interface ModalProps {
   isOpen: boolean;
@@ -36,9 +37,9 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 
       {children}
 
-      <button type='button' onClick={onClose}>
+      <Button $variant='ghost' type='button' onClick={onClose}>
         Close
-      </button>
+      </Button>
     </DialogContainer>
   );
 }

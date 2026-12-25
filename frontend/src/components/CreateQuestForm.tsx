@@ -3,6 +3,7 @@ import type { SubmitEvent } from "react";
 import { QuestFormFields } from "./QuestFormFields";
 import { useCreateQuest } from "../hooks/useCreateQuest";
 import type { CreateQuestRequest } from "../types/quest";
+import Button from "./ui/Button";
 
 interface CreateQuestFormProps {
   onSuccess: () => void;
@@ -37,9 +38,13 @@ export function CreateQuestForm({ onSuccess }: CreateQuestFormProps) {
 
       <br />
 
-      <button type='submit' disabled={createMutation.isPending}>
+      <Button
+        $variant='primary'
+        type='submit'
+        disabled={createMutation.isPending}
+      >
         {createMutation.isPending ? "Creating..." : "Create Quest"}
-      </button>
+      </Button>
 
       {createMutation.isError && (
         <p role='alert'>{createMutation.error.message}</p>

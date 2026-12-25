@@ -6,6 +6,9 @@ import Column from "../styles/layout/Column";
 import { CreateQuestForm } from "../components/CreateQuestForm";
 import { QuestCard } from "../components/QuestCard";
 import { Modal } from "../components/ui/Modal";
+import Button from "../components/ui/Button";
+
+import { FiPlus } from "react-icons/fi";
 
 export const Route = createFileRoute("/test")({
   component: RouteComponent,
@@ -37,7 +40,14 @@ function RouteComponent() {
     <Column gap='2rem' align='center' justify='center'>
       <h1>Test Quests</h1>
 
-      <button onClick={() => setIsCreateModalOpen(true)}>Add Quest</button>
+      <Button
+        $variant='primary'
+        type='button'
+        onClick={() => setIsCreateModalOpen(true)}
+      >
+        <FiPlus />
+        Add Quest
+      </Button>
 
       <Modal
         isOpen={isCreateModalOpen}

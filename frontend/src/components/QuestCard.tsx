@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useDeleteQuest } from "../hooks/useDeleteQuest";
 import { Modal } from "./ui/Modal";
 import { EditQuestForm } from "./EditQuestForm";
+import Button from "./ui/Button";
 
 interface QuestCardProps {
   quest: Quest;
@@ -63,35 +64,43 @@ export function QuestCard({ quest }: QuestCardProps) {
         <Column gap='1rem' align='flex-end'>
           <Row>
             <>
-              <button
+              <Button
+                $variant='secondary'
                 onClick={handleOpenEdit}
                 disabled={isBusy || isConfirmingDelete}
               >
                 Edit
-              </button>
+              </Button>
             </>
           </Row>
           <Row>
             {!isConfirmingDelete ? (
-              <button
+              <Button
+                $variant='ghost'
                 type='button'
                 onClick={handleStartDelete}
                 disabled={isBusy || isEditing}
               >
                 {deleteMutation.isPending ? "Deleting..." : "Delete"}
-              </button>
+              </Button>
             ) : (
               <>
-                <button
+                <Button
+                  $variant='danger'
                   type='button'
                   onClick={handleConfirmDelete}
                   disabled={isBusy}
                 >
-                  Yes
-                </button>
-                <button type='button' onClick={handleCancel} disabled={isBusy}>
-                  No
-                </button>
+                  Confirm
+                </Button>
+                <Button
+                  $variant='ghost'
+                  type='button'
+                  onClick={handleCancel}
+                  disabled={isBusy}
+                >
+                  Cancel
+                </Button>
               </>
             )}
           </Row>

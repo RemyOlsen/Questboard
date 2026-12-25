@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from "react";
 import type { Quest, UpdateQuestRequest } from "../types/quest";
 import { useUpdateQuest } from "../hooks/useUpdateQuest";
 import { QuestFormFields } from "./QuestFormFields";
+import Button from "./ui/Button";
 
 interface EditQuestFormProps {
   quest: Quest;
@@ -37,9 +38,13 @@ export function EditQuestForm({ quest, onSuccess }: EditQuestFormProps) {
 
       <br />
 
-      <button type='submit' disabled={updateMutation.isPending}>
+      <Button
+        $variant='primary'
+        type='submit'
+        disabled={updateMutation.isPending}
+      >
         {updateMutation.isPending ? "Saving..." : "Save Changes"}
-      </button>
+      </Button>
 
       {updateMutation.isError && (
         <p role='alert'>{updateMutation.error.message}</p>
