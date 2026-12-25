@@ -7,9 +7,6 @@ import { routeTree } from "./routeTree.gen";
 
 import GlobalStyles from "./styles/GlobalStyle";
 
-// import "./index.css";
-// import App from "./App.tsx";
-
 const router = createRouter({ routeTree }); // Create a router instance using the route tree defined in routeTree.gen.ts
 const queryClient = new QueryClient(); // Create a new instance of QueryClient for managing server state and caching with React Query
 

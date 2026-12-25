@@ -9,7 +9,7 @@ interface ColumnProps {
 /**
  * Column is a styled component that creates a flexible column layout using CSS Flexbox.
  * It accepts several props to customize its appearance and behavior:
- * - gap: Defines the space between child elements. Defaults to "1rem" if not provided.
+ * - gap: Defines the space between child elements. Defaults to "0" if not provided.
  * - align: Sets the alignment of items along the cross axis (horizontal alignment). Defaults to "center".
  * - justify: Sets the alignment of items along the main axis (vertical alignment). Defaults to "flex-start".
  *
@@ -18,7 +18,7 @@ interface ColumnProps {
 const Column = styled.div<ColumnProps>`
   display: flex;
   flex-direction: column;
-  gap: ${(props) => props.gap ?? "1rem"};
+  gap: ${(props) => props.gap ?? "0"};
   align-items: ${(props) => props.align ?? "center"};
   justify-content: ${(props) => props.justify ?? "flex-start"};
 `;

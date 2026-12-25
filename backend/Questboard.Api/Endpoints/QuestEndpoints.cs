@@ -1,0 +1,108 @@
+using Microsoft.EntityFrameworkCore;
+using Questboard.Api.Data;
+using Questboard.Api.DTOs;
+using Questboard.Api.Models;
+
+namespace Questboard.Api.Endpoints;
+
+// NTS: Static class cannot be instantiated. Belongs to the class
+public static class QuestEndpoints
+{
+  // NTS: `this` tells C# that we're defining an extension method for the WebApplication type
+  //      Allows us to write `app.MapQUestEndpoints();`
+  //      instead of: `QuestEndpoints.MapQuestEndpoints(app);`
+  public static void MapQuestEndpoints(this WebApplication app)
+  {
+    var group = app.MapGroup("/api/quests");
+
+
+    // CREATE: POST to the databse
+    group.MapPost("", async (CreateQuestDto request, AppDbContext db) =>
+    {
+      if (string.IsNullOrWhiteSpace(request.Title))
+      {
+        Console.WriteLine($"Error: Quest Title is required");
+        return Results.BadRequest("Quest Title is required");
+      }
+
+      if (request.XpReward <= 0)
+      {
+        Console.WriteLine($"Error: Xp Reward must be greater than zero.");
+        return Results.BadRequest("Xp Reward must be greater than zero.");
+      }
+
+      var quest = new Quest
+      {
+        Title = request.Title.Trim(),
+        Description = request.Description?.Trim() ?? string.Empty,
+        XpReward = request.XpReward,
+      };
+
+      Console.WriteLine(quest);
+      db.Quests.Add(quest);
+
+      await db.SaveChangesAsync();
+
+      return Results.Created($"/api/quests/{quest.Id}", quest);
+    });
+    
+    // READ: FETCHes all the entries
+    group.MapGet("", async (AppDbContext db) =>
+    {
+      var quests = await db.Quests.ToListAsync();
+
+      return Results.Ok(quests);
+    });
+
+    // UPDATE: PUT endpoint
+    group.MapPut("/{id:int}", async (int id, UpdateQuestDto request, AppDbContext db) =>
+    {
+      var quest = await db.Quests.FindAsync(id);
+
+      if (quest is null)
+      {
+        Console.WriteLine("Error: Quest not found.");
+        return Results.NotFound("Quest not found.");
+      }
+
+      if (string.IsNullOrWhiteSpace(request.Title))
+      {
+        Console.WriteLine("Error: Quest title is required.");
+        return Results.BadRequest("Quest title is required.");
+      }
+
+      if (request.XpReward <= 0)
+      {
+        Console.WriteLine("Error: XpReward must be greater than zero.");
+        return Results.BadRequest("XpReward must be greater than zero.");
+      }
+
+      quest.Title = request.Title.Trim();
+      quest.Description = request.Description?.Trim() ?? string.Empty;
+      quest.XpReward = request.XpReward;
+
+      await db.SaveChangesAsync();
+
+      return Results.Ok(quest);
+    });
+
+    // DELETE the entry
+    group.MapDelete("/{id:int}", async (int id, AppDbContext db) =>
+    {
+      var quest = await db.Quests.FindAsync(id);
+
+      if (quest is null)
+      {
+        Console.WriteLine("$Error: Quest not found.");
+        return Results.NotFound("Quest not found.");
+      }
+      
+      db.Quests.Remove(quest);
+      
+      await db.SaveChangesAsync();
+
+      return Results.NoContent();
+    });
+  }
+}
+
