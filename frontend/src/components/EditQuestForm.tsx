@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import type { Quest, UpdateQuestRequest } from "../types/quest";
 import { useUpdateQuest } from "../hooks/useUpdateQuest";
 import { QuestFormFields } from "./QuestFormFields";
@@ -9,12 +9,14 @@ interface EditQuestFormProps {
   quest: Quest;
   onSuccess: () => void;
   onCancel: () => void;
+  onPendingChange: (isPending: boolean) => void;
 }
 
 export function EditQuestForm({
   quest,
   onSuccess,
   onCancel,
+  onPendingChange,
 }: EditQuestFormProps) {
   const [editForm, setEditForm] = useState<UpdateQuestRequest>({
     title: quest.title,
@@ -23,6 +25,10 @@ export function EditQuestForm({
   });
 
   const updateMutation = useUpdateQuest(quest.id);
+
+  useEffect(() => {
+    onPendingChange(updateMutation.isPending);
+  }, [updateMutation.isPending, onPendingChange]);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();

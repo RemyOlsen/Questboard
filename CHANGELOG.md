@@ -8,8 +8,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Centrilized design tokens for color, spacing, typography and border radii.
+- Centralized design tokens for colors, spacing, typography and border radii.
 - Type-safe theme integration using Styled Components.
+- Reusable button component with primary, secondary, danger and ghost variants.
+- Consistent button hover, focus and disabled states.
+- Reusable input, textarea and form field components.
+- Original quest values as placeholders when editing quests.
+- Reusable FormActions component for consistent form action layouts.
+
+### Changed
+
+- Updated quest management actions to use shared UI components.
+- Standardized modal dimensions, typography and theme styling.
+- Improved form action alignment and spacing.
+- Simplified quest editing modal headings.
+
+### Fixed
+
+- Prevented accidental modal dismissal during pending mutations.
 
 ## [0.3.0] - 2026-12-25
 

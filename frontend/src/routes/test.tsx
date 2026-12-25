@@ -16,6 +16,7 @@ export const Route = createFileRoute("/test")({
 
 function RouteComponent() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isCreatePending, setIsCreatePending] = useState(false);
 
   const {
     data: quests,
@@ -52,6 +53,7 @@ function RouteComponent() {
       <Modal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
+        preventClose={isCreatePending}
         title='Create Quest'
       >
         {/* Conditional rendering to unmount CreateQuestForm,
@@ -60,6 +62,7 @@ function RouteComponent() {
           <CreateQuestForm
             onSuccess={() => setIsCreateModalOpen(false)}
             onCancel={() => setIsCreateModalOpen(false)}
+            onPendingChange={setIsCreatePending}
           />
         )}
       </Modal>

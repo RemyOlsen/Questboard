@@ -1,15 +1,21 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styled from "styled-components";
-import Button from "./Button";
 
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
+  preventClose?: boolean;
   title: string;
   children: ReactNode;
 }
 
-export function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export function Modal({
+  isOpen,
+  onClose,
+  preventClose = false,
+  title,
+  children,
+}: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -28,9 +34,13 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
     <DialogContainer
       ref={dialogRef}
       aria-label={title}
+      closedby={preventClose ? "none" : "closerequest"}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+
+        if (!preventClose) {
+          onClose();
+        }
       }}
     >
       <ModalTitle>{title}</ModalTitle>

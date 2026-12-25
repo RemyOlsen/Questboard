@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { QuestFormFields } from "./QuestFormFields";
 import { useCreateQuest } from "../hooks/useCreateQuest";
@@ -9,9 +9,14 @@ import FormActions from "./ui/FormActions";
 interface CreateQuestFormProps {
   onSuccess: () => void;
   onCancel: () => void;
+  onPendingChange: (isPending: boolean) => void;
 }
 
-export function CreateQuestForm({ onSuccess, onCancel }: CreateQuestFormProps) {
+export function CreateQuestForm({
+  onSuccess,
+  onCancel,
+  onPendingChange,
+}: CreateQuestFormProps) {
   const [createForm, setCreateForm] = useState<CreateQuestRequest>({
     title: "",
     description: "",
@@ -19,6 +24,10 @@ export function CreateQuestForm({ onSuccess, onCancel }: CreateQuestFormProps) {
   });
 
   const createMutation = useCreateQuest();
+
+  useEffect(() => {
+    onPendingChange(createMutation.isPending);
+  }, [createMutation.isPending, onPendingChange]);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();

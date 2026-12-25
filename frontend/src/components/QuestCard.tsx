@@ -17,6 +17,7 @@ export function QuestCard({ quest }: QuestCardProps) {
   const [mode, setMode] = useState<QuestCardMode>("view");
   const isEditing = mode === "edit";
   const isConfirmingDelete = mode === "delete";
+  const [isUpdatePending, setIsUpdatePending] = useState(false);
 
   //# Hooks
   const deleteMutation = useDeleteQuest();
@@ -26,6 +27,7 @@ export function QuestCard({ quest }: QuestCardProps) {
   //# Handlers
 
   function handleOpenEdit() {
+    setIsUpdatePending(false);
     setMode("edit");
   }
 
@@ -43,6 +45,7 @@ export function QuestCard({ quest }: QuestCardProps) {
 
   // Pressing Cancel / No
   function handleCancel() {
+    setIsUpdatePending(false);
     setMode("view");
   }
 
@@ -109,12 +112,18 @@ export function QuestCard({ quest }: QuestCardProps) {
       <ErrorMessage role='alert'>
         {deleteMutation.isError && deleteMutation.error.message}
       </ErrorMessage>
-      <Modal isOpen={isEditing} onClose={handleCancel} title='Edit Quest'>
+      <Modal
+        isOpen={isEditing}
+        onClose={handleCancel}
+        preventClose={isUpdatePending}
+        title='Edit Quest'
+      >
         {isEditing && (
           <EditQuestForm
             quest={quest}
             onSuccess={handleCancel}
             onCancel={handleCancel}
+            onPendingChange={setIsUpdatePending}
           />
         )}
       </Modal>
