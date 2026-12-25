@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Centrilized design tokens for color, spacing, typography and border radii.
+- Type-safe theme integration using Styled Components.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
