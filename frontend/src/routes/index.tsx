@@ -60,6 +60,7 @@ function HomePage() {
 const Heading = styled.h1`
   font-size: 3rem;
   margin-bottom: 1rem;
+  color: ${({ theme }) => theme.colors.primary};
 `;
 
 const Description = styled.p`

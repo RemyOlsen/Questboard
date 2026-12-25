@@ -3,7 +3,6 @@ import type { Quest } from "../types/quest";
 import Column from "../styles/layout/Column";
 import Row from "../styles/layout/Row";
 import { useState } from "react";
-import { useUpdateQuest } from "../hooks/useUpdateQuest";
 import { useDeleteQuest } from "../hooks/useDeleteQuest";
 import { Modal } from "./ui/Modal";
 import { EditQuestForm } from "./EditQuestForm";
