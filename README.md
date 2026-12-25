@@ -6,7 +6,7 @@ The goal is to make everyday productivity more engaging by turning tasks into qu
 
 ## Project Status
 
-**Early development — Pre-MVP**
+**Early development — Pre-MVP (v0.3.0)**
 
 Questboard is being developed incrementally, with an initial focus on establishing a functional productivity system before introducing more advanced game mechanics and collaborative features.
 
@@ -14,6 +14,8 @@ Questboard is being developed incrementally, with an initial focus on establishi
 
 ### Implemented
 
+- Modal-based quest creation and editing
+- Input validation and error handling for quest management.
 - Create, view, update and delete quests.
 - Persistent quest storage using PostgreSQL.
 - REST API for quest management.

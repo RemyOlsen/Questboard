@@ -14,13 +14,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Replaced the standalone quest creation form with an Add Quest button.
 - Replaced inline quest editing with a dedicated editing dialog.
+- Improved separation of responsibilities within quest management components.
+- Extracted shared quest form fields into a reusable component.
+- Moved quest mutations into dedicated custom hooks.
+- Extracted quest API endpoints from Program.cs into a dedicated endpoint class.
+- Introduced an ASP.NET Core route group for quest endpoints.
 
-### Refactor
+### Fixed
 
-- Quest Management refactor
-  - Made code more readable and safe
-  - Extracted reusable inputs into components
-  - Moved mutations into custom hooks.
+- Prevented modal dismissal during pending mutations.
+- Improved alignment consistency between quest creation and editing dialogs.
+- Corrected the resource Location header returned after quest creation.
+- Corrected misleading backend validation log messages.
 
 ## [0.2.0] - 2026-11-26
 
