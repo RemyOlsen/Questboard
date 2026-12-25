@@ -34,6 +34,10 @@ export function EditQuestForm({ quest, onSuccess }: EditQuestFormProps) {
         values={editForm}
         onChange={setEditForm}
         disabled={updateMutation.isPending}
+        placeholders={{
+          title: quest.title,
+          description: quest.description,
+        }}
       />
 
       <br />

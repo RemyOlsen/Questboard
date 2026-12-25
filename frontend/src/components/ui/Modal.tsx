@@ -45,6 +45,9 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 }
 
 const DialogContainer = styled.dialog`
+  width: min(32rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   text-align: left;
   background: #30253a;
   color: white;

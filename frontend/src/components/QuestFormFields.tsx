@@ -1,8 +1,18 @@
+import FormField from "./ui/FormField";
+import Column from "../styles/layout/Column";
+import Input from "./ui/Input";
+import Textarea from "./ui/Textarea";
+
 interface QuestFormFieldProps {
   values: {
     title: string;
     description: string;
     xpReward: number;
+  };
+
+  placeholders?: {
+    title?: string;
+    description?: string;
   };
 
   onChange: (values: QuestFormFieldProps["values"]) => void;
@@ -13,14 +23,16 @@ export function QuestFormFields({
   values,
   onChange,
   disabled = false,
+  placeholders,
 }: QuestFormFieldProps) {
   return (
-    <>
-      <label>
+    <Column gap='1rem' align='stretch'>
+      <FormField>
         Title:
-        <input
+        <Input
           type='text'
           value={values.title}
+          placeholder={placeholders?.title ?? "Enter quest title"}
           onChange={(event) =>
             onChange({
               ...values,
@@ -30,13 +42,15 @@ export function QuestFormFields({
           disabled={disabled}
           required
         />
-      </label>
+      </FormField>
 
-      <br />
-      <label>
+      <FormField>
         Description:
-        <textarea
+        <Textarea
           value={values.description}
+          placeholder={
+            placeholders?.description ?? "What do we need to accomplish?"
+          }
           onChange={(event) =>
             onChange({
               ...values,
@@ -45,13 +59,11 @@ export function QuestFormFields({
           }
           disabled={disabled}
         />
-      </label>
+      </FormField>
 
-      <br />
-
-      <label>
+      <FormField>
         XP Reward:
-        <input
+        <Input
           type='number'
           value={values.xpReward}
           onChange={(event) =>
@@ -64,7 +76,7 @@ export function QuestFormFields({
           min={1}
           required
         />
-      </label>
-    </>
+      </FormField>
+    </Column>
   );
 }
