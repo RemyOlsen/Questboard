@@ -12,8 +12,8 @@ POST {{baseUrl}}/api/quests
 Content-Type: application/json
 
 {
-    "title": "Learn TanStack Query",
-    "description": "Understand how mutations work",
+    "title": "Delete this",
+    "description": "Yeah delete",
     "xpReward": 100
 }
 
@@ -28,13 +28,13 @@ Content-Type: application/json
 }
 
 ### Delete a quest
-DELETE {{baseUrl}}/api/quests/9
+DELETE {{baseUrl}}/api/quests/55
 
 ### Attempt to delete a nonexistent quest
 DELETE {{baseUrl}}/api/quests/67
 
 ### Update an existing quest
-PUT {{baseUrl}}/api/quests/22
+PUT {{baseUrl}}/api/quests/1
 Content-Type:  application/json
 
 {
