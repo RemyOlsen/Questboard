@@ -57,7 +57,10 @@ function RouteComponent() {
         {/* Conditional rendering to unmount CreateQuestForm,
           removes filled fields when modal is closed */}
         {isCreateModalOpen && (
-          <CreateQuestForm onSuccess={() => setIsCreateModalOpen(false)} />
+          <CreateQuestForm
+            onSuccess={() => setIsCreateModalOpen(false)}
+            onCancel={() => setIsCreateModalOpen(false)}
+          />
         )}
       </Modal>
 

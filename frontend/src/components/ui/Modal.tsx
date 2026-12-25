@@ -33,32 +33,37 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         onClose();
       }}
     >
-      <h2>{title}</h2>
+      <ModalTitle>{title}</ModalTitle>
 
       {children}
-
-      <Button $variant='ghost' type='button' onClick={onClose}>
-        Close
-      </Button>
     </DialogContainer>
   );
 }
 
 const DialogContainer = styled.dialog`
   width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
   box-sizing: border-box;
   overflow-wrap: anywhere;
+  overflow-y: auto;
   text-align: left;
-  background: #30253a;
-  color: white;
-  border: 2px solid #51445e;
-  border-radius: 12px;
-  padding: 24px;
-  width: min(32rem, calc(100% -2rem));
-  box-sizing: border-box;
+
+  background-color: ${({ theme }) => theme.colors.surface};
+  color: ${({ theme }) => theme.colors.text};
+
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  padding: ${({ theme }) => theme.spacing.lg};
+
   margin: auto;
 
   &::backdrop {
     background: rgba(0, 0, 0, 0.65);
   }
+`;
+
+const ModalTitle = styled.h2`
+  margin: 0 0 ${({ theme }) => theme.spacing.lg};
+  font-size: ${({ theme }) => theme.typography.fontSize.xl};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
 `;

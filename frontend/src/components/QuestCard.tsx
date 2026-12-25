@@ -109,12 +109,14 @@ export function QuestCard({ quest }: QuestCardProps) {
       <ErrorMessage role='alert'>
         {deleteMutation.isError && deleteMutation.error.message}
       </ErrorMessage>
-      <Modal
-        isOpen={isEditing}
-        onClose={handleCancel}
-        title={`Editing: #${quest.id} - ${quest.title}`}
-      >
-        {isEditing && <EditQuestForm quest={quest} onSuccess={handleCancel} />}
+      <Modal isOpen={isEditing} onClose={handleCancel} title='Edit Quest'>
+        {isEditing && (
+          <EditQuestForm
+            quest={quest}
+            onSuccess={handleCancel}
+            onCancel={handleCancel}
+          />
+        )}
       </Modal>
     </CardContainer>
   );
