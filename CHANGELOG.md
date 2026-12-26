@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Persistent quest statuses with Todo, In Progress, Completed and Archived states.
 - Dedicated PATCH endpoint for updating quest statuses.
 - Server-side validation of quest status updates.
+- Reusable select component integrated with the design system.
+- Color-cored quest status selection directly from the quest list.
 
 ### Changed
 

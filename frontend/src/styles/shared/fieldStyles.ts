@@ -1,5 +1,9 @@
 import { css } from "styled-components";
 
+/**
+ * Shared styling for fields.
+ * ${fieldStyles}
+ */
 export const fieldStyles = css`
   width: 100%;
   min-width: 0;
