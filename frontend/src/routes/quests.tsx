@@ -1,4 +1,5 @@
 import { useState } from "react";
+import styled from "styled-components";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { fetchQuests } from "../api/quests";
@@ -7,8 +8,9 @@ import { CreateQuestForm } from "../components/CreateQuestForm";
 import { QuestCard } from "../components/QuestCard";
 import { Modal } from "../components/ui/Modal";
 import Button from "../components/ui/Button";
-
-import { FiPlus } from "react-icons/fi";
+import PageHeader from "../components/ui/PageHeader";
+import StatCard from "../components/ui/StatCard";
+import { FiPlus, FiList, FiZap } from "react-icons/fi";
 
 export const Route = createFileRoute("/quests")({
   component: RouteComponent,
@@ -37,18 +39,29 @@ function RouteComponent() {
     return <p> Error: {error.message}</p>;
   }
 
-  return (
-    <Column gap='2rem' align='center' justify='center'>
-      <h1>My Quests</h1>
+  const totalQuests = quests.length;
+  const totalXp = quests.reduce((total, quests) => total + quests.xpReward, 0);
 
-      <Button
-        $variant='primary'
-        type='button'
-        onClick={() => setIsCreateModalOpen(true)}
-      >
-        <FiPlus />
-        Add Quest
-      </Button>
+  return (
+    <Column gap='24px' align='stretch'>
+      <PageHeader
+        title='My Quests'
+        description='Manage your tasks and make progress.'
+        actions={
+          <Button
+            $variant='primary'
+            type='button'
+            onClick={() => setIsCreateModalOpen(true)}
+          >
+            <FiPlus />
+            Add Quest
+          </Button>
+        }
+      />
+      <StatsGrid>
+        <StatCard label='Total quests' value={totalQuests} icon={<FiList />} />
+        <StatCard label='Potential XP' value={totalXp} icon={<FiZap />} />
+      </StatsGrid>
 
       <Modal
         isOpen={isCreateModalOpen}
@@ -73,3 +86,9 @@ function RouteComponent() {
     </Column>
   );
 }
+
+const StatsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: ${({ theme }) => theme.spacing.md};
+`;

@@ -19,6 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Sidebar navigation with aitomatic active route styling.
 - Questboard sidebar branding and grouped navigation.
 - Keyboard focus styling for navigation links.
+- Reusable PageHeader component with configurable page actions.
+- Reusable StatCard component.
+- Quest count and potential XP statistics.
+- Reponsive statistics grid.
 
 ### Changed
 
@@ -28,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Simplified quest editing modal headings.
 - Replaced the temporary test route with dedicated quests route.
 - Standarized sidebar navigation icon dimensions.
+- Improved quest management page heading and layout.
 
 ### Fixed
 
