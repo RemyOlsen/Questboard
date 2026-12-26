@@ -13,5 +13,6 @@ type AppTheme = typeof darkTheme;
  *  `extends AppTheme` Adds our theme properties to DefaultTheme
  */
 declare module "styled-components" {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Augments Styled Components with the application theme.
   export interface DefaultTheme extends AppTheme {}
 }
