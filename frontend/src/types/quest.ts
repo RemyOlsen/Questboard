@@ -1,8 +1,11 @@
+export type QuestStatus = "Todo" | "InProgress" | "Completed" | "Archived";
+
 export interface Quest {
   id: number;
   title: string;
   description: string;
   xpReward: number;
+  status: QuestStatus;
 }
 
 // Typescript equivalent of backend's CreateQuestDto
@@ -11,6 +14,7 @@ export interface CreateQuestRequest {
   description: string;
   xpReward: number;
 }
+// export type CreateQuestRequest = Omit<Quest, "id">;
 
 export interface UpdateQuestRequest {
   title: string;
@@ -18,4 +22,6 @@ export interface UpdateQuestRequest {
   xpReward: number;
 }
 
-// export type CreateQuestRequest = Omit<Quest, "id">;
+export interface UpdateQuestStatusRequest {
+  status: QuestStatus;
+}
