@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Reusable FormActions component for consistent form action layouts.
 - Shared application layout with persistent sidebar and header.
 - Sidebar navigation with aitomatic active route styling.
+- Questboard sidebar branding and grouped navigation.
+- Keyboard focus styling for navigation links.
 
 ### Changed
 
@@ -24,6 +26,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Standardized modal dimensions, typography and theme styling.
 - Improved form action alignment and spacing.
 - Simplified quest editing modal headings.
+- Replaced the temporary test route with dedicated quests route.
+- Standarized sidebar navigation icon dimensions.
 
 ### Fixed
 

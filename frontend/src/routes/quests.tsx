@@ -10,7 +10,7 @@ import Button from "../components/ui/Button";
 
 import { FiPlus } from "react-icons/fi";
 
-export const Route = createFileRoute("/test")({
+export const Route = createFileRoute("/quests")({
   component: RouteComponent,
 });
 
@@ -39,7 +39,7 @@ function RouteComponent() {
 
   return (
     <Column gap='2rem' align='center' justify='center'>
-      <h1>Test Quests</h1>
+      <h1>My Quests</h1>
 
       <Button
         $variant='primary'

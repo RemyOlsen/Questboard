@@ -44,7 +44,7 @@ function HomePage() {
           It's going to be Customizable so everything can be modified to fit a
           teams preference for progress.
         </Description>
-        <StyledLink to='/test'>To Test Page</StyledLink>
+        <StyledLink to='/quests'>To Test Page</StyledLink>
       </Column>
     </Column>
   );
