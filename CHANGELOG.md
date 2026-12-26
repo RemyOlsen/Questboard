@@ -8,43 +8,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Centralized design tokens for colors, spacing, typography and border radii.
+- Centralized design tokens for colors, spacing, typography, border radii and responsive breakpoints.
 - Type-safe theme integration using Styled Components.
-- Reusable button component with primary, secondary, danger and ghost variants.
-- Consistent button hover, focus and disabled states.
-- Reusable input, textarea and form field components.
-- Original quest values as placeholders when editing quests.
-- Reusable FormActions component for consistent form action layouts.
-- Shared application layout with persistent sidebar and header.
-- Sidebar navigation with aitomatic active route styling.
-- Questboard sidebar branding and grouped navigation.
-- Keyboard focus styling for navigation links.
-- Reusable PageHeader component with configurable page actions.
-- Reusable StatCard component.
-- Quest count and potential XP statistics.
-- Reponsive statistics grid.
-- Quest list with quest count and individual XP rewards.
-- Empty state with shortcut to create the first quest.
-- Retry functionality when loading quests fails.
+- Reusable Button component with primary, secondary, danger and ghost variants.
+- Reusable Input, Textarea, FormField and FormActions components.
+- Reusable PageHeader and StatCard components.
+- Shared application layout with persistent desktop sidebar and header.
+- Questboard branding and grouped sidebar navigation with automatic active route styling.
 - Dynamic application header breadcrumbs.
-- Dashboard with live quest statistics.
+- Quest management page with quest count and potential XP statistics.
+- Personal dashboard with live quest statistics.
+- Empty state with a shortcut to create the first quest.
+- Retry functionality when loading quests fails.
 - Reusable useQuests hook for shared quest queries.
+- Responsive mobile navigation drawer with keyboard and backdrop dismissal.
+- Consistent keyboard focus styling for interactive components.
 
 ### Changed
 
-- Updated quest management actions to use shared UI components.
-- Standardized modal dimensions, typography and theme styling.
+- Applied centralized theme styling across the application.
+- Updated quest management actions and forms to use shared UI components.
+- Standardized modal dimensions, typography and styling.
 - Improved form action alignment and spacing.
 - Simplified quest editing modal headings.
-- Replaced the temporary test route with dedicated quests route.
-- Standarized sidebar navigation icon dimensions.
-- Improved quest management page heading and layout.
+- Added original quest values as placeholders when editing quests.
+- Replaced the temporary test route with a dedicated quests route.
 - Replaced standalone quest cards with compact quest list items.
-- Applied centralized theme styling to quest items.
-- Improved quest loading and error states.
-- Consolidated quest creation modal handles.
 - Replaced the temporary landing page with a personal dashboard.
-- Centralized quest query configuration
+- Improved quest loading and error states.
+- Consolidated quest creation modal handlers and quest query configuration.
+- Adapted application layout, statistics grids and quest items for mobile and tablet screens.
+
+### Fixed
+
+- Prevented accidental modal dismissal during pending mutations.
+- Prevented mobile navigation from remaining open when switching to the desktop layout.
 
 ### Fixed
 

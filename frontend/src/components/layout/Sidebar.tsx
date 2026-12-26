@@ -12,7 +12,7 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
     <SidebarContainer>
       <Brand>
         <BrandIcon>
-          <GiCrossedSwords />
+          <GiCrossedSwords aria-hidden='true' />
         </BrandIcon>
 
         <BrandText>
@@ -30,12 +30,12 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
             activeOptions={{ exact: true }}
             onClick={onNavigate}
           >
-            <FiHome />
+            <FiHome aria-hidden='true' />
             Dashboard
           </NavigationLink>
 
           <NavigationLink to='/quests' onClick={onNavigate}>
-            <FiList />
+            <FiList aria-hidden='true' />
             Quests
           </NavigationLink>
         </NavigationGroup>

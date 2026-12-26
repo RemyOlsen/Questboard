@@ -62,9 +62,7 @@ export function QuestListItem({ quest }: QuestListItemProps) {
           </QuestHeading>
 
           {quest.description && (
-            <QuestDescription>
-              <p>{quest.description}</p>
-            </QuestDescription>
+            <QuestDescription>{quest.description}</QuestDescription>
           )}
         </QuestDetails>
 
@@ -77,6 +75,7 @@ export function QuestListItem({ quest }: QuestListItemProps) {
         <QuestActions>
           <Button
             $variant='secondary'
+            type='button'
             onClick={handleOpenEdit}
             disabled={isBusy || isConfirmingDelete}
           >

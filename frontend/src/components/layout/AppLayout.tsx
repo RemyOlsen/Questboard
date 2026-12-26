@@ -1,6 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
-import styled from "styled-components";
-import { useTheme } from "styled-components";
+import styled, { useTheme } from "styled-components";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import MobileNavigation from "./MobileNavigation";

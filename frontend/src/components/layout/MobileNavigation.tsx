@@ -89,9 +89,19 @@ const DrawerContent = styled.div`
   min-height: 100%;
 `;
 
+// Can cause overlap with the X and Logo on very narrow screens.
 const CloseButtonContainer = styled.div`
   position: absolute;
   top: ${({ theme }) => theme.spacing.sm};
   right: ${({ theme }) => theme.spacing.sm};
   z-index: 1;
 `;
+
+/*
+  Replace with this should it become a problem
+const CloseButtonContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  padding: ${({ theme }) => theme.spacing.sm};
+`;
+*/

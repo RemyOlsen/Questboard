@@ -30,7 +30,7 @@ export default function Header({ onOpenSidebar, isSidebarOpen }: HeaderProps) {
       >
         <FiMenu aria-hidden='true' />
       </MenuButton>
-      <Breadcrumbs>
+      <Breadcrumbs aria-label='Breadcrumb'>
         <WorkspaceName>Personal Workspace</WorkspaceName>
 
         <FiChevronRight aria-hidden='true' />
@@ -77,7 +77,6 @@ const MenuButton = styled.button`
 const HeaderContainer = styled.header`
   display: flex;
   align-items: center;
-  // justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.md};
 
   min-height: 64px;
