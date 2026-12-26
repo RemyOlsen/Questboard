@@ -34,11 +34,10 @@ DELETE {{baseUrl}}/api/quests/81
 DELETE {{baseUrl}}/api/quests/67
 
 ### PUT: Update an existing quest
-PUT {{baseUrl}}/api/quests/91
+PUT {{baseUrl}}/api/quests/81
 Content-Type:  application/json
 
 {
-     "id": 81,
     "title": "Delete this",
     "description": "Yeah delete after checking if it got a status fam",
     "xpReward": 1000,
@@ -63,4 +62,74 @@ Content-Type: application/json
     "title": "",
     "description": "Testing validation",
     "xpReward": 0
+}
+
+### Start a quest
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+### Complete a quest
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": "Completed"
+}
+
+### Archive a quest
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": "Archived"
+}
+
+### Reopen a quest
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": "Todo"
+}
+
+### Invalid status name
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": "Banana"
+}
+
+### Invalid numeric status
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": 99
+}
+
+### Missing status
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{}
+
+### Null status
+PATCH {{baseUrl}}/api/quests/1/status
+Content-Type: application/json
+
+{
+  "status": null
+}
+
+### Nonexistent quest
+PATCH {{baseUrl}}/api/quests/999999/status
+Content-Type: application/json
+
+{
+  "status": "InProgress"
 }

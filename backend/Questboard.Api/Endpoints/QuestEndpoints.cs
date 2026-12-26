@@ -103,6 +103,27 @@ public static class QuestEndpoints
 
       return Results.NoContent();
     });
+
+    group.MapPatch("/{id:int}/status", async (int id, UpdateQuestStatusDto request, AppDbContext db) =>
+    {
+      if (request.Status is null || !Enum.IsDefined(request.Status.Value))
+      {
+        return Results.BadRequest("A valid quest status is required.");
+      }
+
+      var quest = await db.Quests.FindAsync(id);
+
+      if(quest is null)
+      {
+        return Results.NotFound("Quest not found.");
+      }
+
+      quest.Status = request.Status.Value;
+
+      await db.SaveChangesAsync();
+
+      return Results.Ok(quest);
+    });
   }
 }
 
