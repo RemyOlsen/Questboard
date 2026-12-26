@@ -1,7 +1,9 @@
 import styled from "styled-components";
-import type { Quest } from "../types/quest";
+import type { Quest, QuestStatus } from "../types/quest";
 import { useState } from "react";
 import { useDeleteQuest } from "../hooks/useDeleteQuest";
+import { useUpdateQuestStatus } from "../hooks/useUpdateQuestStatus";
+import { QuestStatusSelect } from "./QuestStatusSelect";
 import { Modal } from "./ui/Modal";
 import { EditQuestForm } from "./EditQuestForm";
 import Button from "./ui/Button";
@@ -21,8 +23,9 @@ export function QuestListItem({ quest }: QuestListItemProps) {
 
   //# Hooks
   const deleteMutation = useDeleteQuest();
+  const statusMutation = useUpdateQuestStatus(quest.id);
 
-  const isBusy = deleteMutation.isPending;
+  const isBusy = deleteMutation.isPending || statusMutation.isPending;
 
   //# Handlers
 
@@ -49,6 +52,15 @@ export function QuestListItem({ quest }: QuestListItemProps) {
     setMode("view");
   }
 
+  function handleStatusChange(status: QuestStatus) {
+    // Guard that prevents updating status while attempting to edit, delete or process another mutation
+    if (isBusy || mode !== "view" || status === quest.status) {
+      return;
+    }
+
+    statusMutation.mutate({ status });
+  }
+
   return (
     <ItemContainer>
       <ItemContent>
@@ -63,6 +75,15 @@ export function QuestListItem({ quest }: QuestListItemProps) {
 
           {quest.description && (
             <QuestDescription>{quest.description}</QuestDescription>
+          )}
+
+          <QuestStatusSelect
+            status={quest.status}
+            onChange={handleStatusChange}
+            disabled={isBusy || mode !== "view"}
+          />
+          {statusMutation.isPending && (
+            <StatusMessage role='status'>Updating status...</StatusMessage>
           )}
         </QuestDetails>
 
@@ -117,6 +138,9 @@ export function QuestListItem({ quest }: QuestListItemProps) {
 
       {deleteMutation.isError && (
         <ErrorMessage role='alert'>{deleteMutation.error.message}</ErrorMessage>
+      )}
+      {statusMutation.isError && (
+        <ErrorMessage role='alert'>{statusMutation.error.message}</ErrorMessage>
       )}
       <Modal
         isOpen={isEditing}
@@ -258,4 +282,9 @@ const ErrorMessage = styled.div`
 
   color: ${({ theme }) => theme.colors.danger};
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
+`;
+
+const StatusMessage = styled.span`
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.typography.fontSize.xs};
 `;

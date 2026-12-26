@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Questboard.Api.Data;
 using Questboard.Api.Endpoints;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -18,6 +19,18 @@ builder.Services.AddCors(options =>
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
+});
+
+/*
+ *  NTS: Serialize enums as readable strings instead of integers
+ *  in JSON requests and responses. Reject numeric enum inputs.
+ *  This does not affect how enums are stored in the database
+ */
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(
+        new JsonStringEnumConverter(allowIntegerValues: false)
+    );
 });
 
 // Add services to the container.

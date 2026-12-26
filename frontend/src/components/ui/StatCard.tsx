@@ -1,16 +1,32 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
 
+type StatIconColor =
+  | "primary"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger"
+  | "xp"
+  | "gold"
+  | "textMuted";
+
 interface StatCardProps {
   label: string;
   value?: string | number;
   icon?: ReactNode;
+  iconColor?: StatIconColor;
 }
 
-export default function StatCard({ label, value, icon }: StatCardProps) {
+export default function StatCard({
+  label,
+  value,
+  icon,
+  iconColor = "primary",
+}: StatCardProps) {
   return (
     <CardContainer>
-      {icon && <IconContainer>{icon}</IconContainer>}
+      {icon && <IconContainer $color={iconColor}>{icon}</IconContainer>}
       <StatValue>{value}</StatValue>
       <StatLabel>{label}</StatLabel>
     </CardContainer>
@@ -28,10 +44,13 @@ const CardContainer = styled.div`
   border-radius: ${({ theme }) => theme.radius.lg};
 `;
 
-const IconContainer = styled.div`
+const IconContainer = styled.div<{
+  $color: StatIconColor;
+}>`
   display: flex;
-  color: ${({ theme }) => theme.colors.primary};
   font-size: 20px;
+
+  color: ${({ theme, $color }) => theme.colors[$color]};
 `;
 
 const StatValue = styled.span`
