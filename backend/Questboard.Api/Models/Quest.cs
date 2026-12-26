@@ -10,4 +10,5 @@ public class Quest
   public int XpReward { get; set; }
 
   public QuestStatus Status { get; set;} = QuestStatus.Todo;
+  public QuestPriority Priority {get; set;} = QuestPriority.Medium;
 }
