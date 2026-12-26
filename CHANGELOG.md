@@ -9,6 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Persistent quest statuses with Todo, In Progress, Completed and Archived states.
+- Dedicated PATCH endpoint for updating quest statuses.
+- Server-side validation of quest status updates.
+
+### Changed
+
+- Quest statuses are represented as strings in API responses.
 
 ## [0.4.0] - 2026-12-26
 

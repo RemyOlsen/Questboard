@@ -22,8 +22,9 @@ builder.Services.AddCors(options =>
 });
 
 /*
-    * NTS: Serialize enums as readable strings instead of integers
-
+ *  NTS: Serialize enums as readable strings instead of integers
+ *  in JSON requests and responses. Reject numeric enum inputs.
+ *  This does not affect how enums are stored in the database
  */
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
