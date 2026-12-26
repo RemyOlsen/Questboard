@@ -60,4 +60,8 @@ export const darkTheme = {
       bold: 700,
     },
   },
+
+  breakpoints: {
+    mobile: "768px",
+  },
 };

@@ -158,6 +158,13 @@ const ItemContent = styled.div`
   align-items: center;
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing.md};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+
+    align-items: start;
+  }
 `;
 
 const QuestIcon = styled.div`
@@ -229,6 +236,10 @@ const QuestReward = styled.span`
   font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
 
   white-space: nowrap;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-column: 2;
+  }
 `;
 
 const QuestActions = styled.div`
@@ -236,6 +247,11 @@ const QuestActions = styled.div`
   align-items: center;
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing.sm};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
 `;
 
 const ErrorMessage = styled.div`

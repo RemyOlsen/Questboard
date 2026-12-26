@@ -3,7 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { FiHome, FiList } from "react-icons/fi";
 import { GiCrossedSwords } from "react-icons/gi";
 
-export default function Sidebar() {
+interface SidebarProps {
+  onNavigate?: () => void;
+}
+
+export default function Sidebar({ onNavigate }: SidebarProps) {
   return (
     <SidebarContainer>
       <Brand>
@@ -21,12 +25,16 @@ export default function Sidebar() {
         <NavigationGroup>
           <NavigationHeading>Workspace</NavigationHeading>
 
-          <NavigationLink to='/' activeOptions={{ exact: true }}>
+          <NavigationLink
+            to='/'
+            activeOptions={{ exact: true }}
+            onClick={onNavigate}
+          >
             <FiHome />
             Dashboard
           </NavigationLink>
 
-          <NavigationLink to='/quests'>
+          <NavigationLink to='/quests' onClick={onNavigate}>
             <FiList />
             Quests
           </NavigationLink>
@@ -39,6 +47,7 @@ export default function Sidebar() {
 const SidebarContainer = styled.aside`
   display: flex;
   flex-direction: column;
+  height: 100%;
   gap: ${({ theme }) => theme.spacing.xl};
   padding: ${({ theme }) => theme.spacing.md};
 

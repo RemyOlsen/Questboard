@@ -1,8 +1,13 @@
 import { useRouterState } from "@tanstack/react-router";
-import { FiChevronRight } from "react-icons/fi";
+import { FiChevronRight, FiMenu } from "react-icons/fi";
 import styled from "styled-components";
 
-export default function Header() {
+interface HeaderProps {
+  onOpenSidebar: () => void;
+  isSidebarOpen: boolean;
+}
+
+export default function Header({ onOpenSidebar, isSidebarOpen }: HeaderProps) {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
@@ -16,6 +21,15 @@ export default function Header() {
 
   return (
     <HeaderContainer>
+      <MenuButton
+        type='button'
+        aria-label='Open navigation'
+        aria-expanded={isSidebarOpen}
+        aria-controls='mobile-navigation'
+        onClick={onOpenSidebar}
+      >
+        <FiMenu aria-hidden='true' />
+      </MenuButton>
       <Breadcrumbs>
         <WorkspaceName>Personal Workspace</WorkspaceName>
 
@@ -27,10 +41,44 @@ export default function Header() {
   );
 }
 
+const MenuButton = styled.button`
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  background-color: transparent;
+  color: ${({ theme }) => theme.colors.text};
+
+  border: none;
+  border-radius: ${({ theme }) => theme.radius.md};
+
+  font-size: 24px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${({ theme }) => theme.colors.surfaceElevated};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 2px;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    display: inline-flex;
+  }
+`;
+
 const HeaderContainer = styled.header`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  // justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing.md};
 
   min-height: 64px;
   padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
