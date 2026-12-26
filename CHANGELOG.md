@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Reusable input, textarea and form field components.
 - Original quest values as placeholders when editing quests.
 - Reusable FormActions component for consistent form action layouts.
+- Shared application layout with persistent sidebar and header.
+- Sidebar navigation with aitomatic active route styling.
 
 ### Changed
 
