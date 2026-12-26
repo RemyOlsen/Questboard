@@ -6,7 +6,7 @@ The goal is to make everyday productivity more engaging by turning tasks into qu
 
 ## Project Status
 
-**Early development — Pre-MVP (v0.3.0)**
+**Early development — Pre-MVP (v0.4.0)**
 
 Questboard is being developed incrementally, with an initial focus on establishing a functional productivity system before introducing more advanced game mechanics and collaborative features.
 
@@ -14,23 +14,60 @@ Questboard is being developed incrementally, with an initial focus on establishi
 
 ### Implemented
 
-- Modal-based quest creation and editing.
-- Input validation and error handling for quest management.
+#### Application and user interface
+
+- Responsive desktop, tablet and mobile layouts.
+- Shared application layout with sidebar navigation.
+- Mobile navigation drawer.
+- Dynamic breadcrumbs and active route indicators.
+- Personal dashboard with live quest statistics.
+- Centralized, type-safe design system.
+- Reusable UI components and consistent styling.
+
+#### Quest management
+
 - Create, view, update and delete quests.
-- Persistent quest storage using PostgreSQL.
+- Dedicated quest management page.
+- Modal-based quest creation and editing.
+- Quest count and potential XP statistics.
+- Input validation and error handling.
+- Loading, empty and error states with retry functionality.
+
+#### Backend and data management
+
 - REST API for quest management.
+- Persistent quest storage using PostgreSQL.
+- Database schema management through Entity Framework Core migrations.
+- Organized API endpoints and request DTOs.
+- Server-side quest validation.
 - Frontend integration with the backend API.
-- Server-state management and caching.
+- Server-state management, caching and synchronization using TanStack Query.
 
 ### Planned
 
+#### Productivity
+
+- Quest statuses and priorities.
+- Due dates and deadlines.
+- Quest completion tracking.
+- Filtering and sorting.
+- Personal quest lists and project management.
+- Kanban boards and productivity workflows.
+- Productivity statistics and activity tracking.
+
+#### Users and collaboration
+
 - User accounts and authentication.
-- Quest organization and project management.
-- Quest completion and reward systems.
+- User profiles and customization.
+- Collaborative projects and team management.
+
+#### Adventure and progression
+
+- Quest completion rewards.
 - Character progression, XP and leveling.
 - Gold, equipment and upgrades.
+- Skills and skill trees.
 - Idle combat and monster encounters.
-- Collaborative projects and team management.
 
 ## Technology Stack
 
