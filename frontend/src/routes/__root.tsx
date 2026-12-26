@@ -1,5 +1,14 @@
 import { createRootRoute, Outlet } from "@tanstack/react-router";
+import AppLayout from "../components/layout/AppLayout";
 
 export const Route = createRootRoute({
-  component: () => <Outlet />,
+  component: RootComponent,
 });
+
+function RootComponent() {
+  return (
+    <AppLayout>
+      <Outlet />
+    </AppLayout>
+  );
+}

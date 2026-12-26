@@ -1,14 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { QuestFormFields } from "./QuestFormFields";
 import { useCreateQuest } from "../hooks/useCreateQuest";
 import type { CreateQuestRequest } from "../types/quest";
+import Button from "./ui/Button";
+import FormActions from "./ui/FormActions";
 
 interface CreateQuestFormProps {
   onSuccess: () => void;
+  onCancel: () => void;
+  onPendingChange: (isPending: boolean) => void;
 }
 
-export function CreateQuestForm({ onSuccess }: CreateQuestFormProps) {
+export function CreateQuestForm({
+  onSuccess,
+  onCancel,
+  onPendingChange,
+}: CreateQuestFormProps) {
   const [createForm, setCreateForm] = useState<CreateQuestRequest>({
     title: "",
     description: "",
@@ -16,6 +24,10 @@ export function CreateQuestForm({ onSuccess }: CreateQuestFormProps) {
   });
 
   const createMutation = useCreateQuest();
+
+  useEffect(() => {
+    onPendingChange(createMutation.isPending);
+  }, [createMutation.isPending, onPendingChange]);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,11 +47,24 @@ export function CreateQuestForm({ onSuccess }: CreateQuestFormProps) {
         disabled={createMutation.isPending}
       />
 
-      <br />
+      <FormActions>
+        <Button
+          $variant='ghost'
+          type='button'
+          onClick={onCancel}
+          disabled={createMutation.isPending}
+        >
+          Cancel
+        </Button>
 
-      <button type='submit' disabled={createMutation.isPending}>
-        {createMutation.isPending ? "Creating..." : "Create Quest"}
-      </button>
+        <Button
+          $variant='primary'
+          type='submit'
+          disabled={createMutation.isPending}
+        >
+          {createMutation.isPending ? "Creating..." : "Create Quest"}
+        </Button>
+      </FormActions>
 
       {createMutation.isError && (
         <p role='alert'>{createMutation.error.message}</p>
