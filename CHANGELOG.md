@@ -13,10 +13,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Server-side validation of quest status updates.
 - Reusable select component integrated with the design system.
 - Color-cored quest status selection directly from the quest list.
+- Quest statistics for in-progress and completed quests.
 
 ### Changed
 
 - Quest statuses are represented as strings in API responses.
+- Potential XP now exclused completed and archived quests.
+- Centralized quest statistics across the dashboard and quest management page.
+- Semantic icon colors for quest statistics cards.
 
 ## [0.4.0] - 2026-12-26
 

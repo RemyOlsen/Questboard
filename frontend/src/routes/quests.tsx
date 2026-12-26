@@ -10,9 +10,10 @@ import { Modal } from "../components/ui/Modal";
 import Button from "../components/ui/Button";
 import PageHeader from "../components/ui/PageHeader";
 import StatCard from "../components/ui/StatCard";
+import { getQuestStats } from "../utils/questStats";
 
-import { FiPlus, FiList, FiZap } from "react-icons/fi";
-import { LuScrollText } from "react-icons/lu";
+import { FiPlus, FiList, FiZap, FiClock, FiCheckCircle } from "react-icons/fi";
+import { LuScrollText, LuSquareStack, LuMedal } from "react-icons/lu";
 
 export const Route = createFileRoute("/quests")({
   component: RouteComponent,
@@ -64,8 +65,14 @@ function RouteComponent() {
     setIsCreateModalOpen(false);
   }
 
-  const totalQuests = quests.length;
-  const totalXp = quests.reduce((total, quest) => total + quest.xpReward, 0);
+  const {
+    totalQuests,
+    inProgressQuests,
+    completedQuests,
+    potentialXp,
+    completedQuestXp,
+    totalXp,
+  } = getQuestStats(quests);
 
   return (
     <Column gap='24px' align='stretch'>
@@ -81,7 +88,36 @@ function RouteComponent() {
       />
       <StatsGrid>
         <StatCard label='Total quests' value={totalQuests} icon={<FiList />} />
-        <StatCard label='Potential XP' value={totalXp} icon={<FiZap />} />
+        <StatCard
+          label='In Progress'
+          value={inProgressQuests}
+          icon={<FiClock />}
+          iconColor='info'
+        />
+        <StatCard
+          label='Completed'
+          value={completedQuests}
+          icon={<FiCheckCircle />}
+          iconColor='success'
+        />
+        <StatCard
+          label='Potential XP'
+          value={potentialXp}
+          icon={<FiZap />}
+          iconColor='xp'
+        />
+        <StatCard
+          label='Earned XP'
+          value={completedQuestXp}
+          icon={<LuMedal />}
+          iconColor='gold'
+        />
+        <StatCard
+          label='Total XP'
+          value={totalXp}
+          icon={<LuSquareStack />}
+          iconColor='textMuted'
+        />
       </StatsGrid>
 
       <Modal

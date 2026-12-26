@@ -5,8 +5,16 @@ import PageHeader from "../components/ui/PageHeader";
 import StatCard from "../components/ui/StatCard";
 import { useQuests } from "../hooks/useQuests";
 
-import { FiList, FiZap, FiArrowRight } from "react-icons/fi";
+import {
+  FiList,
+  FiZap,
+  FiArrowRight,
+  FiClock,
+  FiCheckCircle,
+} from "react-icons/fi";
 import { GiCrossedSwords } from "react-icons/gi";
+import { getQuestStats } from "../utils/questStats";
+import { LuMedal, LuSquareStack } from "react-icons/lu";
 
 export const Route = createFileRoute("/")({
   component: DashboardPage,
@@ -19,10 +27,14 @@ function DashboardPage() {
    * NTS: ?. accesses length only if quests isn't null or undefined.
           ?? 0 provides a fallback if the result is null or undefined.
    */
-  const totalQuests = quests?.length ?? 0;
-
-  const totalXp =
-    quests?.reduce((total, quest) => total + quest.xpReward, 0) ?? 0;
+  const {
+    totalQuests,
+    inProgressQuests,
+    completedQuests,
+    potentialXp,
+    completedQuestXp,
+    totalXp,
+  } = getQuestStats(quests ?? []);
 
   return (
     <Column gap='24px' align='stretch'>
@@ -49,7 +61,36 @@ function DashboardPage() {
               value={totalQuests}
               icon={<FiList />}
             />
-            <StatCard label='Potential XP' value={totalXp} icon={<FiZap />} />
+            <StatCard
+              label='In Progress'
+              value={inProgressQuests}
+              icon={<FiClock />}
+              iconColor='info'
+            />
+            <StatCard
+              label='Completed'
+              value={completedQuests}
+              icon={<FiCheckCircle />}
+              iconColor='success'
+            />
+            <StatCard
+              label='Potential XP'
+              value={potentialXp}
+              icon={<FiZap />}
+              iconColor='xp'
+            />
+            <StatCard
+              label='Earned XP'
+              value={completedQuestXp}
+              icon={<LuMedal />}
+              iconColor='gold'
+            />
+            <StatCard
+              label='Total XP'
+              value={totalXp}
+              icon={<LuSquareStack />}
+              iconColor='textMuted'
+            />
           </StatsGrid>
         )}
 
