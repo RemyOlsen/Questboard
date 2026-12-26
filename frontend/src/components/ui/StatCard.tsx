@@ -3,7 +3,7 @@ import styled from "styled-components";
 
 interface StatCardProps {
   label: string;
-  value: string | number;
+  value?: string | number;
   icon?: ReactNode;
 }
 

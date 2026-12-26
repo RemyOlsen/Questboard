@@ -23,6 +23,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Reusable StatCard component.
 - Quest count and potential XP statistics.
 - Reponsive statistics grid.
+- Quest list with quest count and individual XP rewards.
+- Empty state with shortcut to create the first quest.
+- Retry functionality when loading quests fails.
 
 ### Changed
 
@@ -33,6 +36,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Replaced the temporary test route with dedicated quests route.
 - Standarized sidebar navigation icon dimensions.
 - Improved quest management page heading and layout.
+- Replaced standalone quest cards with compact quest list items.
+- Applied centralized theme styling to quest items.
+- Improved quest loading and error states.
+- Consolidated quest creation modal handles.
 
 ### Fixed
 
