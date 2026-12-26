@@ -1,8 +1,8 @@
 import { useState } from "react";
 import styled from "styled-components";
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { fetchQuests } from "../api/quests";
+import { useQuests } from "../hooks/useQuests";
+
 import Column from "../styles/layout/Column";
 import { CreateQuestForm } from "../components/CreateQuestForm";
 import { QuestListItem } from "../components/QuestListItem";
@@ -10,6 +10,7 @@ import { Modal } from "../components/ui/Modal";
 import Button from "../components/ui/Button";
 import PageHeader from "../components/ui/PageHeader";
 import StatCard from "../components/ui/StatCard";
+
 import { FiPlus, FiList, FiZap } from "react-icons/fi";
 import { LuScrollText } from "react-icons/lu";
 
@@ -21,16 +22,7 @@ function RouteComponent() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isCreatePending, setIsCreatePending] = useState(false);
 
-  const {
-    data: quests,
-    isPending,
-    isError,
-    error,
-    refetch,
-  } = useQuery({
-    queryKey: ["quests"],
-    queryFn: fetchQuests,
-  });
+  const { data: quests, isPending, isError, error, refetch } = useQuests();
 
   if (isPending) {
     return (

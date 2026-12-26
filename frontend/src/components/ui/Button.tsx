@@ -53,9 +53,6 @@ const Button = styled.button<ButtonProps>`
 
   padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md}; // Height - Width
 
-  // background-color: ${({ theme }) => theme.colors.primary};
-  // color: ${({ theme }) => theme.colors.onPrimary};
-
   border: 1px solid transparent;
   border-radius: ${({ theme }) => theme.radius.md};
 
@@ -65,11 +62,6 @@ const Button = styled.button<ButtonProps>`
 
   cursor: pointer;
   transition: background-color 150ms ease;
-
-  // Prevents disabled buttons from receiving hover styling
-  // &:hover:not(:disabled) {
-  //   background-color: ${({ theme }) => theme.colors.primaryHover};
-  // }
 
   &:disabled {
     opacity: 0.5;

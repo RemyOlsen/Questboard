@@ -26,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Quest list with quest count and individual XP rewards.
 - Empty state with shortcut to create the first quest.
 - Retry functionality when loading quests fails.
+- Dynamic application header breadcrumbs.
+- Dashboard with live quest statistics.
+- Reusable useQuests hook for shared quest queries.
 
 ### Changed
 
@@ -40,6 +43,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Applied centralized theme styling to quest items.
 - Improved quest loading and error states.
 - Consolidated quest creation modal handles.
+- Replaced the temporary landing page with a personal dashboard.
+- Centralized quest query configuration
 
 ### Fixed
 

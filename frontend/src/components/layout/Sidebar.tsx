@@ -23,7 +23,7 @@ export default function Sidebar() {
 
           <NavigationLink to='/' activeOptions={{ exact: true }}>
             <FiHome />
-            Home
+            Dashboard
           </NavigationLink>
 
           <NavigationLink to='/quests'>
