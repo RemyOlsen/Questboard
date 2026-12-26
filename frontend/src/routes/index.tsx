@@ -1,83 +1,150 @@
-import styled from "styled-components";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import Row from "../styles/layout/Row";
+import styled from "styled-components";
 import Column from "../styles/layout/Column";
+import PageHeader from "../components/ui/PageHeader";
+import StatCard from "../components/ui/StatCard";
+import { useQuests } from "../hooks/useQuests";
+
+import { FiList, FiZap, FiArrowRight } from "react-icons/fi";
+import { GiCrossedSwords } from "react-icons/gi";
 
 export const Route = createFileRoute("/")({
-  component: HomePage,
+  component: DashboardPage,
 });
 
-function HomePage() {
-  return (
-    <Column gap='2rem' align='center' justify='center'>
-      <Heading>Questboard</Heading>
+function DashboardPage() {
+  const { data: quests, isPending, isError } = useQuests();
 
-      <Row gap='1rem' align='center' justify='center'>
-        {/* Buttons are temp and non functional, just for visual purposes atm */}
-        <button
-          style={{
-            backgroundColor: "#282c34",
-            color: "#61dafb",
-            borderRadius: "8px",
-            padding: "12px 20px",
-          }}
-        >
-          Login
-        </button>
-        {/* Buttons are temp and non functional, just for visual purposes atm */}
-        <button
-          style={{
-            backgroundColor: "#282c34",
-            color: "#61dafb",
-            borderRadius: "8px",
-            padding: "12px 20px",
-          }}
-        >
-          Sign Up
-        </button>
-      </Row>
-      <Column gap='2rem'>
-        <Description>
-          To make progressing on tasks and projects feel like a game. TO-DO
-          list, Kanban, Scrum etc.
-          <br />
-          It's going to be Customizable so everything can be modified to fit a
-          teams preference for progress.
-        </Description>
-        <StyledLink to='/test'>To Test Page</StyledLink>
-      </Column>
+  /*
+   * NTS: ?. accesses length only if quests isn't null or undefined.
+          ?? 0 provides a fallback if the result is null or undefined.
+   */
+  const totalQuests = quests?.length ?? 0;
+
+  const totalXp =
+    quests?.reduce((total, quest) => total + quest.xpReward, 0) ?? 0;
+
+  return (
+    <Column gap='24px' align='stretch'>
+      <PageHeader
+        title='Welcome, adventurer.'
+        description='Every great adventure begins with a single quest.'
+      />
+      <DashboardPanel>
+        <PanelTitle>Your quest log</PanelTitle>
+        <PanelDescription>
+          Small steps lead to great achievements.
+        </PanelDescription>
+
+        {isPending ? (
+          <PanelDescription>Looking through your quest log...</PanelDescription>
+        ) : isError ? (
+          <PanelDescription role='alert'>
+            Unable to load quest statistics.
+          </PanelDescription>
+        ) : (
+          <StatsGrid>
+            <StatCard
+              label='Total quests'
+              value={totalQuests}
+              icon={<FiList />}
+            />
+            <StatCard label='Potential XP' value={totalXp} icon={<FiZap />} />
+          </StatsGrid>
+        )}
+
+        <QuestLink to='/quests'>
+          View quests
+          <FiArrowRight aria-hidden='true' />
+        </QuestLink>
+      </DashboardPanel>
+
+      <DashboardPanel>
+        <PanelTitle>
+          <GiCrossedSwords aria-hidden='true' />
+          Your adventure is just beginning
+        </PanelTitle>
+
+        <PanelDescription>
+          Character progression, encounters and rewards will become available in
+          future updates.
+        </PanelDescription>
+      </DashboardPanel>
     </Column>
   );
 }
+const DashboardPanel = styled.section`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ${({ theme }) => theme.spacing.md};
 
-// const Container = styled.main`
-//   max-width: 800px;
-//   margin: 100px auto;
-//   padding: 23px;
-//   text-align: center;
-// `;
+  padding: ${({ theme }) => theme.spacing.lg};
 
-const Heading = styled.h1`
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  background-color: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radius.lg};
 `;
 
-const Description = styled.p`
-  font-size: 1.5rem;
+const PanelTitle = styled.h2`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  margin: 0;
+  font-size: ${({ theme }) => theme.typography.fontSize.lg};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+
+  & > svg {
+    color: ${({ theme }) => theme.colors.primary};
+    flex-shrink: 0;
+  }
+`;
+
+const PanelDescription = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
   line-height: 1.5;
-  // color: #e0e0e0;
 `;
 
-const StyledLink = styled(Link)`
-  display: inline-block;
-  padding: 12px 20px;
-  background: #282c34;
-  color: #61dafb;
-  border-radius: 8px;
+const StatsGrid = styled.div`
+  display: grid;
+  width: 100%;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+
+  gap: ${({ theme }) => theme.spacing.md};
+`;
+
+const QuestLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
+
+  border: 1px solid transparent;
+  border-radius: ${({ theme }) => theme.radius.md};
+
+  background-color: ${({ theme }) => theme.colors.primary};
+
+  color: ${({ theme }) => theme.colors.onPrimary};
+  font-family: inherit;
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
   text-decoration: none;
 
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
   &:hover {
-    background: #61dafb;
-    color: #282c34;
+    background-color: ${({ theme }) => theme.colors.primaryHover};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 3px;
   }
 `;

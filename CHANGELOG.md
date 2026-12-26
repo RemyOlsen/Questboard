@@ -6,6 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
+### Added
+
+- Centralized design tokens for colors, spacing, typography, border radii and responsive breakpoints.
+- Type-safe theme integration using Styled Components.
+- Reusable Button component with primary, secondary, danger and ghost variants.
+- Reusable Input, Textarea, FormField and FormActions components.
+- Reusable PageHeader and StatCard components.
+- Shared application layout with persistent desktop sidebar and header.
+- Questboard branding and grouped sidebar navigation with automatic active route styling.
+- Dynamic application header breadcrumbs.
+- Quest management page with quest count and potential XP statistics.
+- Personal dashboard with live quest statistics.
+- Empty state with a shortcut to create the first quest.
+- Retry functionality when loading quests fails.
+- Reusable useQuests hook for shared quest queries.
+- Responsive mobile navigation drawer with keyboard and backdrop dismissal.
+- Consistent keyboard focus styling for interactive components.
+
+### Changed
+
+- Applied centralized theme styling across the application.
+- Updated quest management actions and forms to use shared UI components.
+- Standardized modal dimensions, typography and styling.
+- Improved form action alignment and spacing.
+- Simplified quest editing modal headings.
+- Added original quest values as placeholders when editing quests.
+- Replaced the temporary test route with a dedicated quests route.
+- Replaced standalone quest cards with compact quest list items.
+- Replaced the temporary landing page with a personal dashboard.
+- Improved quest loading and error states.
+- Consolidated quest creation modal handlers and quest query configuration.
+- Adapted application layout, statistics grids and quest items for mobile and tablet screens.
+
+### Fixed
+
+- Prevented accidental modal dismissal during pending mutations.
+- Prevented mobile navigation from remaining open when switching to the desktop layout.
+
+### Fixed
+
+- Prevented accidental modal dismissal during pending mutations.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added

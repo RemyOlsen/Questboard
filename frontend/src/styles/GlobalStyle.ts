@@ -1,24 +1,15 @@
 import { createGlobalStyle } from "styled-components";
 
-type GlobalStyleProps = {
-  theme: {
-    colors: {
-      background: string;
-      text: string;
-    };
-  };
-};
-
-const GlobalStyle = createGlobalStyle<GlobalStyleProps>`
+const GlobalStyle = createGlobalStyle`
   * {
     box-sizing: border-box;
   }
 
   body {
     margin: 0;
-    background-color: ${(props) => props.theme.colors.background};
-    color: ${(props) => props.theme.colors.text};
-    font-family: sans-serif;
+    background-color: ${({ theme }) => theme.colors.background};
+    color: ${({ theme }) => theme.colors.text};
+    font-family: ${({ theme }) => theme.typography.fontFamily};
   }
 `;
 
