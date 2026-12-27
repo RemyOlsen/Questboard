@@ -14,7 +14,7 @@ export function getQuestStats(quests: Quest[]) {
   const totalXp = quests.reduce((total, quest) => total + quest.xpReward, 0);
 
   const potentialXp = quests
-    .filter((quest) => quest.status === "Todo" || quest.status !== "InProgress")
+    .filter((quest) => quest.status === "Todo" || quest.status === "InProgress")
     .reduce((total, quest) => total + quest.xpReward, 0);
 
   const completedQuestXp = quests
