@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Persistent quest priorities with Low, Medium, High and Urgent levels.
 - Dedicated PATCH enpoint for updating quest priorities.
 - Server-side validation of quest priority updates.
+- Color-coded quest priority selection directly from the quest list.
 
 ### Changed
 
@@ -24,6 +25,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Potential XP now exclused completed and archived quests.
 - Centralized quest statistics across the dashboard and quest management page.
 - Semantic icon colors for quest statistics cards.
+- Grouped quest status and priority into a shared metadata row.
+- Prevented conflicting quest actions during pending priority update.
 
 ## [0.4.0] - 2026-12-26
 
