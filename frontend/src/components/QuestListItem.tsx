@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import type { Quest, QuestStatus } from "../types/quest";
+import type { Quest, QuestPriority, QuestStatus } from "../types/quest";
 import { useState } from "react";
 import { useDeleteQuest } from "../hooks/useDeleteQuest";
 import { useUpdateQuestStatus } from "../hooks/useUpdateQuestStatus";
@@ -9,6 +9,8 @@ import { EditQuestForm } from "./EditQuestForm";
 import Button from "./ui/Button";
 
 import { FiFileText, FiZap } from "react-icons/fi";
+import { QuestPrioritySelect } from "./QuestPrioritySelect";
+import { useUpdateQuestPriority } from "../hooks/useUpdateQuestPriority";
 
 interface QuestListItemProps {
   quest: Quest;
@@ -24,8 +26,12 @@ export function QuestListItem({ quest }: QuestListItemProps) {
   //# Hooks
   const deleteMutation = useDeleteQuest();
   const statusMutation = useUpdateQuestStatus(quest.id);
+  const priorityMutation = useUpdateQuestPriority(quest.id);
 
-  const isBusy = deleteMutation.isPending || statusMutation.isPending;
+  const isBusy =
+    deleteMutation.isPending ||
+    statusMutation.isPending ||
+    priorityMutation.isPending;
 
   //# Handlers
 
@@ -61,6 +67,14 @@ export function QuestListItem({ quest }: QuestListItemProps) {
     statusMutation.mutate({ status });
   }
 
+  function handlePriorityChange(priority: QuestPriority) {
+    if (isBusy || mode !== "view" || priority === quest.priority) {
+      return;
+    }
+
+    priorityMutation.mutate({ priority });
+  }
+
   return (
     <ItemContainer>
       <ItemContent>
@@ -76,15 +90,25 @@ export function QuestListItem({ quest }: QuestListItemProps) {
           {quest.description && (
             <QuestDescription>{quest.description}</QuestDescription>
           )}
+          <QuestMetadata>
+            <QuestStatusSelect
+              status={quest.status}
+              onChange={handleStatusChange}
+              disabled={isBusy || mode !== "view"}
+            />
 
-          <QuestStatusSelect
-            status={quest.status}
-            onChange={handleStatusChange}
-            disabled={isBusy || mode !== "view"}
-          />
-          {statusMutation.isPending && (
-            <StatusMessage role='status'>Updating status...</StatusMessage>
-          )}
+            <QuestPrioritySelect
+              priority={quest.priority}
+              onChange={handlePriorityChange}
+              disabled={isBusy || mode !== "view"}
+            />
+            {statusMutation.isPending && (
+              <StatusMessage role='status'>Updating status...</StatusMessage>
+            )}
+            {priorityMutation.isPending && (
+              <StatusMessage role='status'>Updating priority...</StatusMessage>
+            )}
+          </QuestMetadata>
         </QuestDetails>
 
         <QuestReward>
@@ -142,6 +166,11 @@ export function QuestListItem({ quest }: QuestListItemProps) {
       {statusMutation.isError && (
         <ErrorMessage role='alert'>{statusMutation.error.message}</ErrorMessage>
       )}
+      {priorityMutation.isError && (
+        <ErrorMessage role='alert'>
+          {priorityMutation.error.message}
+        </ErrorMessage>
+      )}
       <Modal
         isOpen={isEditing}
         onClose={handleCancel}
@@ -188,6 +217,13 @@ const ItemContent = styled.div`
 
     align-items: start;
   }
+`;
+
+const QuestMetadata = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing.sm};
 `;
 
 const QuestIcon = styled.div`

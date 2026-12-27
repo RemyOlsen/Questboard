@@ -3,6 +3,7 @@ import type {
   CreateQuestRequest,
   UpdateQuestRequest,
   UpdateQuestStatusRequest,
+  UpdateQuestPriorityRequest,
 } from "../types/quest";
 
 const API_URL = "http://localhost:5102";
@@ -76,6 +77,25 @@ export async function updateQuestStatus(
 
   if (!response.ok) {
     throw new Error(`Failed to update status on quest with id: ${id}`);
+  }
+
+  return response.json();
+}
+
+export async function updateQuestPriority(
+  id: number,
+  request: UpdateQuestPriorityRequest,
+): Promise<Quest> {
+  const response = await fetch(`${API_URL}/api/quests/${id}/priority`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(request),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to update priority on quest with id: ${id}`);
   }
 
   return response.json();

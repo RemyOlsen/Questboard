@@ -34,14 +34,15 @@ DELETE {{baseUrl}}/api/quests/81
 DELETE {{baseUrl}}/api/quests/67
 
 ### PUT: Update an existing quest
-PUT {{baseUrl}}/api/quests/81
+PUT {{baseUrl}}/api/quests/2
 Content-Type:  application/json
 
 {
-    "title": "Delete this",
-    "description": "Yeah delete after checking if it got a status fam",
+    "title": "Don't delete",
+    "description": "Please save me",
     "xpReward": 1000,
-    "status": 2
+    "status": "Todo",
+    "priority": 0
 }
 
 ### Update a nonexistent quest
@@ -133,3 +134,25 @@ Content-Type: application/json
 {
   "status": "InProgress"
 }
+
+### Update quest priority
+PATCH {{baseUrl}}/api/quests/2/priority
+Content-Type: application/json
+
+{
+    "priority": "High"
+}
+
+### Invalid quest priority
+PATCH {{baseUrl}}/api/quests/1/priority
+Content-Type: application/json
+
+{
+    "priority": "Banana"
+}
+
+### Missing quest priority
+PATCH {{baseUrl}}/api/quests/1/priority
+Content-Type: application/json
+
+{}
