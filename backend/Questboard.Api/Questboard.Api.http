@@ -134,3 +134,25 @@ Content-Type: application/json
 {
   "status": "InProgress"
 }
+
+### Update quest priority
+PATCH {{baseUrl}}/api/quests/2/priority
+Content-Type: application/json
+
+{
+    "priority": "High"
+}
+
+### Invalid quest priority
+PATCH {{baseUrl}}/api/quests/1/priority
+Content-Type: application/json
+
+{
+    "priority": "Banana"
+}
+
+### Missing quest priority
+PATCH {{baseUrl}}/api/quests/1/priority
+Content-Type: application/json
+
+{}

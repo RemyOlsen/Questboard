@@ -124,6 +124,27 @@ public static class QuestEndpoints
 
       return Results.Ok(quest);
     });
+
+    group.MapPatch("/{id:int}/priority", async(int id, UpdateQuestPriorityDto request, AppDbContext db) =>
+    {
+      if (request.Priority is null || !Enum.IsDefined(request.Priority.Value))
+      {
+        return Results.BadRequest("A valid priority is required.");
+      }
+
+      var quest = await db.Quests.FindAsync(id);
+
+      if(quest is null)
+      {
+        return Results.NotFound("Quest not found");
+      }
+
+      quest.Priority = request.Priority.Value;
+
+      await db.SaveChangesAsync();
+
+      return Results.Ok(quest);
+    });
   }
 }
 
