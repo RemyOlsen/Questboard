@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Dedicated PATCH enpoint for updating quest priorities.
 - Server-side validation of quest priority updates.
 - Color-coded quest priority selection directly from the quest list.
+- Optional, persistent quest due dates.
+- Dedicated PATCH endpoint for assigning, updating and removing quest due dates.
 
 ### Changed
 

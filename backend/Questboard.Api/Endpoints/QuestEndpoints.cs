@@ -55,7 +55,10 @@ public static class QuestEndpoints
     });
 
     // UPDATE: PUT endpoint
-    group.MapPut("/{id:int}", async (int id, UpdateQuestDto request, AppDbContext db) =>
+    group.MapPut("/{id:int}", async (
+      int id,
+      UpdateQuestDto request,
+      AppDbContext db) =>
     {
       var quest = await db.Quests.FindAsync(id);
 
@@ -104,7 +107,10 @@ public static class QuestEndpoints
       return Results.NoContent();
     });
 
-    group.MapPatch("/{id:int}/status", async (int id, UpdateQuestStatusDto request, AppDbContext db) =>
+    group.MapPatch("/{id:int}/status", async (
+      int id,
+      UpdateQuestStatusDto request,
+      AppDbContext db) =>
     {
       if (request.Status is null || !Enum.IsDefined(request.Status.Value))
       {
@@ -125,7 +131,10 @@ public static class QuestEndpoints
       return Results.Ok(quest);
     });
 
-    group.MapPatch("/{id:int}/priority", async(int id, UpdateQuestPriorityDto request, AppDbContext db) =>
+    group.MapPatch("/{id:int}/priority", async (
+      int id,
+      UpdateQuestPriorityDto request,
+      AppDbContext db) =>
     {
       if (request.Priority is null || !Enum.IsDefined(request.Priority.Value))
       {
@@ -140,6 +149,25 @@ public static class QuestEndpoints
       }
 
       quest.Priority = request.Priority.Value;
+
+      await db.SaveChangesAsync();
+
+      return Results.Ok(quest);
+    });
+
+    group.MapPatch("/{id:int}/due-date", async (
+      int id,
+      UpdateQuestDueDateDto request,
+      AppDbContext db) =>
+    {      
+      var quest = await db.Quests.FindAsync(id);
+
+      if (quest is null)
+      {
+        return Results.NotFound("Quest not found");
+      }
+
+      quest.DueDate = request.DueDate;
 
       await db.SaveChangesAsync();
 
