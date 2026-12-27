@@ -90,7 +90,7 @@ export function QuestListItem({ quest }: QuestListItemProps) {
           {quest.description && (
             <QuestDescription>{quest.description}</QuestDescription>
           )}
-          <QuestMetaData>
+          <QuestMetadata>
             <QuestStatusSelect
               status={quest.status}
               onChange={handleStatusChange}
@@ -108,7 +108,7 @@ export function QuestListItem({ quest }: QuestListItemProps) {
             {priorityMutation.isPending && (
               <StatusMessage role='status'>Updating priority...</StatusMessage>
             )}
-          </QuestMetaData>
+          </QuestMetadata>
         </QuestDetails>
 
         <QuestReward>
@@ -219,7 +219,7 @@ const ItemContent = styled.div`
   }
 `;
 
-const QuestMetaData = styled.div`
+const QuestMetadata = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
