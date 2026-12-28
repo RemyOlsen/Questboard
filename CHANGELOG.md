@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Color-coded quest priority selection directly from the quest list.
 - Optional, persistent quest due dates.
 - Dedicated PATCH endpoint for assigning, updating and removing quest due dates.
+- Native date selection directly from the quest list.
+- Color-coded deadline states.
+- Overdue, Due today and Due tomorrow indicators.
+- Timezone-safe calendar date comparisons.
 
 ### Changed
 
@@ -29,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Semantic icon colors for quest statistics cards.
 - Grouped quest status and priority into a shared metadata row.
 - Prevented conflicting quest actions during pending priority update.
+- Extended quest metadata with deadline management.
 
 ## [0.4.0] - 2026-12-26
 

@@ -13,6 +13,7 @@ import { QuestPrioritySelect } from "./QuestPrioritySelect";
 import { useUpdateQuestPriority } from "../hooks/useUpdateQuestPriority";
 import { useUpdateQuestDueDate } from "../hooks/useUpdateQuestDueDate";
 import { QuestDueDateInput } from "./QuestDueDateInput";
+import { getQuestDeadlineState } from "../utils/questDeadline";
 
 interface QuestListItemProps {
   quest: Quest;
@@ -36,6 +37,8 @@ export function QuestListItem({ quest }: QuestListItemProps) {
     statusMutation.isPending ||
     priorityMutation.isPending ||
     dueDateMutation.isPending;
+
+  const deadlineState = getQuestDeadlineState(quest.dueDate, quest.status);
 
   //# Handlers
 
@@ -116,6 +119,7 @@ export function QuestListItem({ quest }: QuestListItemProps) {
             />
             <QuestDueDateInput
               dueDate={quest.dueDate}
+              deadlineState={deadlineState}
               onChange={handleDueDateChange}
               disabled={isBusy || mode !== "view"}
             />
