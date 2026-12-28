@@ -11,6 +11,8 @@ import Button from "./ui/Button";
 import { FiFileText, FiZap } from "react-icons/fi";
 import { QuestPrioritySelect } from "./QuestPrioritySelect";
 import { useUpdateQuestPriority } from "../hooks/useUpdateQuestPriority";
+import { useUpdateQuestDueDate } from "../hooks/useUpdateQuestDueDate";
+import { QuestDueDateInput } from "./QuestDueDateInput";
 
 interface QuestListItemProps {
   quest: Quest;
@@ -27,11 +29,13 @@ export function QuestListItem({ quest }: QuestListItemProps) {
   const deleteMutation = useDeleteQuest();
   const statusMutation = useUpdateQuestStatus(quest.id);
   const priorityMutation = useUpdateQuestPriority(quest.id);
+  const dueDateMutation = useUpdateQuestDueDate(quest.id);
 
   const isBusy =
     deleteMutation.isPending ||
     statusMutation.isPending ||
-    priorityMutation.isPending;
+    priorityMutation.isPending ||
+    dueDateMutation.isPending;
 
   //# Handlers
 
@@ -75,6 +79,14 @@ export function QuestListItem({ quest }: QuestListItemProps) {
     priorityMutation.mutate({ priority });
   }
 
+  function handleDueDateChange(dueDate: string | null) {
+    if (isBusy || mode !== "view" || dueDate === quest.dueDate) {
+      return;
+    }
+
+    dueDateMutation.mutate({ dueDate });
+  }
+
   return (
     <ItemContainer>
       <ItemContent>
@@ -102,11 +114,20 @@ export function QuestListItem({ quest }: QuestListItemProps) {
               onChange={handlePriorityChange}
               disabled={isBusy || mode !== "view"}
             />
+            <QuestDueDateInput
+              dueDate={quest.dueDate}
+              onChange={handleDueDateChange}
+              disabled={isBusy || mode !== "view"}
+            />
+
             {statusMutation.isPending && (
               <StatusMessage role='status'>Updating status...</StatusMessage>
             )}
             {priorityMutation.isPending && (
               <StatusMessage role='status'>Updating priority...</StatusMessage>
+            )}
+            {dueDateMutation.isPending && (
+              <StatusMessage role='status'>Updating due date...</StatusMessage>
             )}
           </QuestMetadata>
         </QuestDetails>
@@ -169,6 +190,11 @@ export function QuestListItem({ quest }: QuestListItemProps) {
       {priorityMutation.isError && (
         <ErrorMessage role='alert'>
           {priorityMutation.error.message}
+        </ErrorMessage>
+      )}
+      {dueDateMutation.isError && (
+        <ErrorMessage role='alert'>
+          {dueDateMutation.error.message}
         </ErrorMessage>
       )}
       <Modal
