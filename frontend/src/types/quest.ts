@@ -8,6 +8,7 @@ export interface Quest {
   xpReward: number;
   status: QuestStatus;
   priority: QuestPriority;
+  dueDate: string | null;
 }
 
 // Typescript equivalent of backend's CreateQuestDto
@@ -30,4 +31,8 @@ export interface UpdateQuestStatusRequest {
 
 export interface UpdateQuestPriorityRequest {
   priority: QuestPriority;
+}
+
+export interface UpdateQuestDueDateRequest {
+  dueDate: string | null;
 }

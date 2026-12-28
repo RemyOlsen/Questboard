@@ -12,9 +12,12 @@ POST {{baseUrl}}/api/quests
 Content-Type: application/json
 
 {
-    "title": "Delete this",
-    "description": "Yeah delete after checking if it got a status fam",
-    "xpReward": 1000
+    "title": "http quest add",
+    "description": "This was made with .http",
+    "xpReward": 1000,
+    "status": "Todo",
+    "priority": "Low",
+    "dueDate": "2027-01-01"
 }
 
 ### Test invalid quest
@@ -153,6 +156,28 @@ Content-Type: application/json
 
 ### Missing quest priority
 PATCH {{baseUrl}}/api/quests/1/priority
+Content-Type: application/json
+
+{}
+
+### Assign quest deadline
+PATCH {{baseUrl}}/api/quests/1/due-date
+Content-Type: application/json
+
+{
+    "dueDate": "2026-12-30"
+}
+
+### Remove quest deadline
+PATCH {{baseUrl}}/api/quests/1/due-date
+Content-Type: application/json
+
+{
+    "dueDate": null
+}
+
+### Missing due date property
+PATCH {{baseUrl}}/api/quests/1/due-date
 Content-Type: application/json
 
 {}

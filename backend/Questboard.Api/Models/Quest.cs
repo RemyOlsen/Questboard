@@ -11,4 +11,5 @@ public class Quest
 
   public QuestStatus Status { get; set;} = QuestStatus.Todo;
   public QuestPriority Priority {get; set;} = QuestPriority.Medium;
+  public DateOnly? DueDate { get; set; }
 }
