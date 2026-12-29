@@ -2,13 +2,10 @@ import FormField from "./ui/FormField";
 import Column from "../styles/layout/Column";
 import Input from "./ui/Input";
 import Textarea from "./ui/Textarea";
+import type { CreateQuestRequest } from "../types/quest";
 
 interface QuestFormFieldProps {
-  values: {
-    title: string;
-    description: string;
-    xpReward: number;
-  };
+  values: CreateQuestRequest;
 
   placeholders?: {
     title?: string;

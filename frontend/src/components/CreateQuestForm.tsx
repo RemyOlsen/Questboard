@@ -21,6 +21,7 @@ export function CreateQuestForm({
     title: "",
     description: "",
     xpReward: 50,
+    effortPoints: null,
   });
 
   const createMutation = useCreateQuest();

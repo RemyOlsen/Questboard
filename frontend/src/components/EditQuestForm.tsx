@@ -22,6 +22,7 @@ export function EditQuestForm({
     title: quest.title,
     description: quest.description,
     xpReward: quest.xpReward,
+    effortPoints: quest.effortPoints,
   });
 
   const updateMutation = useUpdateQuest(quest.id);
