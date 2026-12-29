@@ -13,15 +13,15 @@ public static class QuestMapper
   public static QuestResponseDto ToResponse(Quest quest)
   {
     return new QuestResponseDto(
-      quest.Id,
-      quest.Title,
-      quest.Description,
-      quest.XpReward,
-      quest.EffortPoints,
-      quest.Status,
-      quest.Priority,
-      quest.DueDate,
-      QuestRewardCalculator.Calculate(quest.EffortPoints)
+      Id: quest.Id,
+      Title: quest.Title,
+      Description: quest.Description,
+      XpReward: quest.XpReward,
+      EffortPoints: quest.EffortPoints,
+      Status: quest.Status,
+      Priority: quest.Priority,
+      DueDate: quest.DueDate,
+      RewardPreview: QuestRewardCalculator.Calculate(quest.EffortPoints)
     );
   }
 
