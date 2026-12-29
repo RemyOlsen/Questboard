@@ -15,9 +15,7 @@ Content-Type: application/json
     "title": "http quest add",
     "description": "This was made with .http",
     "xpReward": 1000,
-    "status": "Todo",
-    "priority": "Low",
-    "dueDate": "2027-01-01"
+    "effortPoints": null
 }
 
 ### Test invalid quest
@@ -44,8 +42,7 @@ Content-Type:  application/json
     "title": "Don't delete",
     "description": "Please save me",
     "xpReward": 1000,
-    "status": "Todo",
-    "priority": 0
+    "effortPoints": 6,
 }
 
 ### Update a nonexistent quest

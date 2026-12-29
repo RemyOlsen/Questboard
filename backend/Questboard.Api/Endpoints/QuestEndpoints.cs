@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Questboard.Api.Data;
 using Questboard.Api.DTOs;
 using Questboard.Api.Models;
+using Questboard.Api.Rules;
 
 namespace Questboard.Api.Endpoints;
 
@@ -31,11 +32,18 @@ public static class QuestEndpoints
         return Results.BadRequest("Xp Reward must be greater than zero.");
       }
 
+      if (!QuestEffortRules.IsValid(request.EffortPoints))
+      {
+        Console.WriteLine($"Error: Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
+        return Results.BadRequest("Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
+      }
+
       var quest = new Quest
       {
         Title = request.Title.Trim(),
         Description = request.Description?.Trim() ?? string.Empty,
         XpReward = request.XpReward,
+        EffortPoints = request.EffortPoints
       };
 
       Console.WriteLine(quest);
@@ -74,15 +82,23 @@ public static class QuestEndpoints
         return Results.BadRequest("Quest title is required.");
       }
 
+
       if (request.XpReward <= 0)
       {
         Console.WriteLine("Error: XpReward must be greater than zero.");
         return Results.BadRequest("XpReward must be greater than zero.");
       }
+      
+      if (!QuestEffortRules.IsValid(request.EffortPoints))
+      {
+        Console.WriteLine($"Error: Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
+        return Results.BadRequest("Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
+      }
 
       quest.Title = request.Title.Trim();
       quest.Description = request.Description?.Trim() ?? string.Empty;
       quest.XpReward = request.XpReward;
+      quest.EffortPoints = request.EffortPoints;
 
       await db.SaveChangesAsync();
 
