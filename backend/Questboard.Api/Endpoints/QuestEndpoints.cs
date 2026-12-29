@@ -3,6 +3,7 @@ using Questboard.Api.Data;
 using Questboard.Api.DTOs;
 using Questboard.Api.Models;
 using Questboard.Api.Rules;
+using Questboard.Api.Mappers;
 
 namespace Questboard.Api.Endpoints;
 
@@ -51,15 +52,21 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Created($"/api/quests/{quest.Id}", quest);
+      return Results.Created($"/api/quests/{quest.Id}",
+        QuestMapper.ToResponse(quest)
+      );
     });
     
-    // READ: FETCHes all the entries
+    // READ: GET fetches all the entries
     group.MapGet("", async (AppDbContext db) =>
     {
       var quests = await db.Quests.ToListAsync();
 
-      return Results.Ok(quests);
+      var responses = quests
+        .Select(QuestMapper.ToResponse)
+        .ToList();
+
+      return Results.Ok(responses);
     });
 
     // UPDATE: PUT endpoint
@@ -102,7 +109,7 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
 
     // DELETE the entry
@@ -123,6 +130,7 @@ public static class QuestEndpoints
       return Results.NoContent();
     });
 
+    // PATCH: updates the status
     group.MapPatch("/{id:int}/status", async (
       int id,
       UpdateQuestStatusDto request,
@@ -144,9 +152,11 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
 
+
+    // PATCH: updates the priority
     group.MapPatch("/{id:int}/priority", async (
       int id,
       UpdateQuestPriorityDto request,
@@ -168,9 +178,11 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
 
+
+    // PATCH: updates the due-date
     group.MapPatch("/{id:int}/due-date", async (
       int id,
       UpdateQuestDueDateDto request,
@@ -187,7 +199,7 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
   }
 }
