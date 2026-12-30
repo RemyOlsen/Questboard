@@ -7,6 +7,9 @@
 GET {{baseUrl}}/api/quests
 Accept: application/json
 
+### Get reward preview
+GET {{baseUrl}}/api/quests/reward-preview?effortPoints=5
+
 ### Create a quest
 POST {{baseUrl}}/api/quests
 Content-Type: application/json

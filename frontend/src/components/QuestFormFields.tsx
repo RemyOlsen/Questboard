@@ -4,6 +4,7 @@ import Input from "./ui/Input";
 import Textarea from "./ui/Textarea";
 import type { CreateQuestRequest } from "../types/quest";
 import { QuestEffortPicker } from "./QuestEffortPicker";
+import { QuestRewardPreview } from "./QuestRewardPreview";
 
 interface QuestFormFieldProps {
   values: CreateQuestRequest;
@@ -69,6 +70,8 @@ export function QuestFormFields({
         }
         disabled={disabled}
       />
+
+      <QuestRewardPreview effortPoints={values.effortPoints} />
     </Column>
   );
 }

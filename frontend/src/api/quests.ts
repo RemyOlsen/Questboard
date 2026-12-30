@@ -5,6 +5,8 @@ import type {
   UpdateQuestStatusRequest,
   UpdateQuestPriorityRequest,
   UpdateQuestDueDateRequest,
+  QuestEffortPoints,
+  QuestRewardPreview,
 } from "../types/quest";
 
 const API_URL = "http://localhost:5102";
@@ -16,7 +18,7 @@ export async function fetchQuests(): Promise<Quest[]> {
     throw new Error("Failed to fetch quests");
   }
 
-  return response.json() as Promise<Quest[]>;
+  return response.json();
 }
 
 export async function createQuest(quest: CreateQuestRequest): Promise<Quest> {
@@ -116,6 +118,20 @@ export async function updateQuestDueDate(
 
   if (!response.ok) {
     throw new Error(`Failed to update the due date with id: ${id}`);
+  }
+
+  return response.json();
+}
+
+export async function fetchQuestRewardPreview(
+  effortPoints: QuestEffortPoints,
+): Promise<QuestRewardPreview> {
+  const query = effortPoints === null ? "" : `?effortPoints=${effortPoints}`;
+
+  const response = await fetch(`${API_URL}/api/quests/reward-preview${query}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch quest reward preview");
   }
 
   return response.json();

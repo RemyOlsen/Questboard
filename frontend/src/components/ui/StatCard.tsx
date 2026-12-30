@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
-type StatIconColor =
+type StatColor =
   | "primary"
   | "info"
   | "success"
@@ -9,43 +9,37 @@ type StatIconColor =
   | "danger"
   | "xp"
   | "gold"
+  | "text"
   | "textMuted";
 
 interface StatCardProps {
   label: string;
   value?: string | number;
+  valueColor?: StatColor;
   icon?: ReactNode;
-  iconColor?: StatIconColor;
+  iconColor?: StatColor;
+  responsive?: boolean;
 }
 
 export default function StatCard({
   label,
+  valueColor = "text",
   value,
   icon,
   iconColor = "primary",
+  responsive = false,
 }: StatCardProps) {
   return (
-    <CardContainer>
+    <CardContainer $responsive={responsive}>
       {icon && <IconContainer $color={iconColor}>{icon}</IconContainer>}
-      <StatValue>{value}</StatValue>
+      <StatValue $color={valueColor}>{value}</StatValue>
       <StatLabel>{label}</StatLabel>
     </CardContainer>
   );
 }
 
-const CardContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.sm};
-
-  padding: ${({ theme }) => theme.spacing.md};
-  background-color: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-`;
-
 const IconContainer = styled.div<{
-  $color: StatIconColor;
+  $color: StatColor;
 }>`
   display: flex;
   font-size: 20px;
@@ -53,12 +47,47 @@ const IconContainer = styled.div<{
   color: ${({ theme, $color }) => theme.colors[$color]};
 `;
 
-const StatValue = styled.span`
+const StatValue = styled.span<{ $color: StatColor }>`
   font-size: ${({ theme }) => theme.typography.fontSize.xl};
   font-weight: ${({ theme }) => theme.typography.fontWeight.bold};
+
+  color: ${({ theme, $color }) => theme.colors[$color]};
 `;
 
 const StatLabel = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
+`;
+
+const CardContainer = styled.div<{ $responsive: boolean }>`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  padding: ${({ theme }) => theme.spacing.md};
+  background-color: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radius.lg};
+
+  ${({ $responsive, theme }) =>
+    $responsive &&
+    css`
+      @container rewards (width < 406px) {
+        flex-direction: row;
+        padding: ${theme.spacing.sm};
+        text-align: left;
+
+        ${StatLabel} {
+          order: 1;
+        }
+
+        ${StatValue} {
+          order: 2;
+          margin-left: auto;
+          font-size: ${theme.typography.fontSize.md};
+        }
+      }
+    `}
 `;

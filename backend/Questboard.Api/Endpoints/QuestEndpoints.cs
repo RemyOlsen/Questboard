@@ -201,6 +201,18 @@ public static class QuestEndpoints
 
       return Results.Ok(QuestMapper.ToResponse(quest));
     });
+
+    group.MapGet("/reward-preview", (int? effortPoints) =>
+    {
+      if (!QuestEffortRules.IsValid(effortPoints))
+      {
+        return Results.BadRequest("Invalid effort points.");
+      }
+
+      var rewardPreview = QuestRewardCalculator.Calculate(effortPoints);
+
+      return Results.Ok(rewardPreview);
+    });
   }
 }
 
