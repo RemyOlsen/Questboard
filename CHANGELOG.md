@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Animated XP distribution bar showing available, in-progress and completed quest reward previews.
 - Color-coded sparkle effects when XP distribution segments expand.
 - Reduced-motion support for XP distribution animations and particle effects.
+- Compact effort and calculated reward indicators in quest list items.
 
 ### Changed
 
@@ -50,6 +51,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Distinguished potential XP and completed quest reward previews from actual earned XP.
 - Excluded unestimated quests from remaining effort calculations.
 - Improved responsive StatCard layouts for quest reward previews.
+- Replaced legacy XP values in quest list items with calculated reward previews.
+- Improved responsive quest list layouts using CSS container queries.
+- Standardized reward alignment across quest list items.
+
+### Fixed
+
+- Fixed deadline message overflow in narrow quest list layouts.
 
 ## [0.4.0] - 2026-12-26
 

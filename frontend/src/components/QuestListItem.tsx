@@ -8,17 +8,26 @@ import { Modal } from "./ui/Modal";
 import { EditQuestForm } from "./EditQuestForm";
 import Button from "./ui/Button";
 
-import { FiFileText, FiZap } from "react-icons/fi";
 import { QuestPrioritySelect } from "./QuestPrioritySelect";
 import { useUpdateQuestPriority } from "../hooks/useUpdateQuestPriority";
 import { useUpdateQuestDueDate } from "../hooks/useUpdateQuestDueDate";
 import { QuestDueDateInput } from "./QuestDueDateInput";
 import { getQuestDeadlineState } from "../utils/questDeadline";
+import {
+  LuBackpack,
+  LuCoins,
+  LuFileText,
+  LuLayers,
+  LuSparkles,
+} from "react-icons/lu";
 
 interface QuestListItemProps {
   quest: Quest;
 }
+
 type QuestListItemMode = "view" | "edit" | "delete";
+
+type RewardColor = "xp" | "gold" | "success";
 
 export function QuestListItem({ quest }: QuestListItemProps) {
   const [mode, setMode] = useState<QuestListItemMode>("view");
@@ -94,7 +103,7 @@ export function QuestListItem({ quest }: QuestListItemProps) {
     <ItemContainer>
       <ItemContent>
         <QuestIcon>
-          <FiFileText aria-hidden='true' />
+          <LuFileText aria-hidden='true' />
         </QuestIcon>
         <QuestDetails>
           <QuestHeading>
@@ -123,6 +132,16 @@ export function QuestListItem({ quest }: QuestListItemProps) {
               onChange={handleDueDateChange}
               disabled={isBusy || mode !== "view"}
             />
+            <QuestEffort
+              title={
+                quest.effortPoints === null
+                  ? "Unestimated effort"
+                  : `Estimated effort: ${quest.effortPoints} points`
+              }
+            >
+              <LuLayers aria-hidden='true' />
+              {quest.effortPoints ?? "—"}
+            </QuestEffort>
 
             {statusMutation.isPending && (
               <StatusMessage role='status'>Updating status...</StatusMessage>
@@ -136,10 +155,33 @@ export function QuestListItem({ quest }: QuestListItemProps) {
           </QuestMetadata>
         </QuestDetails>
 
-        <QuestReward>
-          <FiZap aria-hidden='true' />
-          {quest.xpReward} XP
-        </QuestReward>
+        <QuestRewards
+          aria-label={`Reward preview: ${quest.rewardPreview.adventurerXp} Adventurer XP, ${quest.rewardPreview.gold} Gold, ${quest.rewardPreview.supplies} Supplies`}
+          role='group'
+        >
+          <RewardItem title='Adventurer XP' $color='xp'>
+            <span
+              aria-label={`${quest.rewardPreview.adventurerXp} Adventurer XP`}
+            >
+              {quest.rewardPreview.adventurerXp}
+            </span>
+            <LuSparkles aria-hidden='true' />
+          </RewardItem>
+
+          <RewardItem title='Gold' $color='gold'>
+            <span aria-label={`${quest.rewardPreview.gold} Gold`}>
+              {quest.rewardPreview.gold}
+            </span>
+            <LuCoins aria-hidden='true' />
+          </RewardItem>
+
+          <RewardItem title='Supplies' $color='success'>
+            <span aria-label={`${quest.rewardPreview.supplies} Supplies`}>
+              {quest.rewardPreview.supplies}
+            </span>
+            <LuBackpack aria-hidden='true' />
+          </RewardItem>
+        </QuestRewards>
 
         {/* Buttons */}
         <QuestActions>
@@ -222,6 +264,9 @@ export function QuestListItem({ quest }: QuestListItemProps) {
 
 // Layout Containers
 const ItemContainer = styled.article`
+  container-type: inline-size;
+  container-name: quest-item;
+
   padding: ${({ theme }) => theme.spacing.md};
 
   transition: background-color 150ms;
@@ -241,11 +286,15 @@ const ItemContent = styled.div`
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing.md};
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+  /* Switch layouts before the quest details become cramped*/
+  @container quest-item (width < 800px) {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-
+    grid-template-columns: 40px minmax(0, 1fr) auto;
     align-items: start;
+  }
+
+  @container quest-item (width < 440px) {
+    grid-template-columns: 40px minmax(0, 1fr);
   }
 `;
 
@@ -280,6 +329,10 @@ const QuestDetails = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.xs};
+
+  @container quest-item (width < 800px) {
+    grid-column: 2 / -1;
+  }
 `;
 
 const QuestHeading = styled.div`
@@ -313,21 +366,57 @@ const QuestDescription = styled.p`
   overflow-wrap: anywhere;
 `;
 
-// Rewards, actions and errors
-
-const QuestReward = styled.span`
-  display: flex;
+const QuestEffort = styled.span`
+  display: inline-flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.xs};
 
-  color: ${({ theme }) => theme.colors.xp};
+  color: ${({ theme }) => theme.colors.textMuted};
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
 
   white-space: nowrap;
+`;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-column: 2;
+// Rewards, actions and errors
+
+const QuestRewards = styled.div`
+  display: grid;
+
+  /* Reserving consistent space for each reward type. */
+  grid-template-columns: 2.5rem 2.5rem 2rem;
+
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.md};
+
+  flex-shrink: 0;
+
+  @container quest-item (width < 800px) {
+    grid-column: 1 / 3;
+    align-self: center;
+  }
+
+  @container quest-item (width < 440px) {
+    grid-column: 1 / -1;
+  }
+`;
+
+const RewardItem = styled.div<{
+  $color: RewardColor;
+}>`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: ${({ theme }) => theme.spacing.xs};
+
+  color: ${({ theme, $color }) => theme.colors[$color]};
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
+
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    flex-shrink: 0;
   }
 `;
 
@@ -337,9 +426,13 @@ const QuestActions = styled.div`
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing.sm};
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-column: 2;
+  @container quest-item (width < 800px) {
+    grid-column: 3;
     justify-content: flex-end;
+  }
+
+  @container quest-item (width < 440px) {
+    grid-column: 1 / -1;
   }
 `;
 
