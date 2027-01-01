@@ -24,6 +24,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Color-coded deadline states.
 - Overdue, Due today and Due tomorrow indicators.
 - Timezone-safe calendar date comparisons.
+- Optional, persistent quest effort estimation using Fibonacci-based effort points.
+- Server-side validation of supported effort values.
+- Backend-controlled reward calculations based on quest effort.
+- Calculated Adventurer XP, Gold and Supplies reward previews in quest API responses.
+- Dedicated API endpoint for calculating quest reward previews.
+- Interactive effort picker with descriptive effort levels and keyboard navigation.
+- Live reward previews in quest creation and editing dialogs.
+- Remaining effort and overdue quest statistics.
+- Animated XP distribution bar showing available, in-progress and completed quest reward previews.
+- Color-coded sparkle effects when XP distribution segments expand.
+- Reduced-motion support for XP distribution animations and particle effects.
 
 ### Changed
 
@@ -34,6 +45,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Grouped quest status and priority into a shared metadata row.
 - Prevented conflicting quest actions during pending priority update.
 - Extended quest metadata with deadline management.
+- Replaced manual XP reward input with optional quest effort estimation.
+- Updated dashboard and quest management statistics to use calculated reward previews.
+- Distinguished potential XP and completed quest reward previews from actual earned XP.
+- Excluded unestimated quests from remaining effort calculations.
+- Improved responsive StatCard layouts for quest reward previews.
 
 ## [0.4.0] - 2026-12-26
 
