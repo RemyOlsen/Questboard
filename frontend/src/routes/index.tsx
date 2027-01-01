@@ -5,16 +5,18 @@ import PageHeader from "../components/ui/PageHeader";
 import StatCard from "../components/ui/StatCard";
 import { useQuests } from "../hooks/useQuests";
 
-import {
-  FiList,
-  FiZap,
-  FiArrowRight,
-  FiClock,
-  FiCheckCircle,
-} from "react-icons/fi";
 import { GiCrossedSwords } from "react-icons/gi";
 import { getQuestStats } from "../utils/questStats";
-import { LuMedal, LuSquareStack } from "react-icons/lu";
+import {
+  LuArrowRight,
+  LuCalendarClock,
+  LuCircleCheckBig,
+  LuClipboardList,
+  LuClock,
+  LuLayers,
+  LuSparkles,
+} from "react-icons/lu";
+import { QuestXpDistribution } from "../components/QuestXpDistribution";
 
 export const Route = createFileRoute("/")({
   component: DashboardPage,
@@ -25,15 +27,19 @@ function DashboardPage() {
 
   /*
    * NTS: ?. accesses length only if quests isn't null or undefined.
-          ?? 0 provides a fallback if the result is null or undefined.
+   *      ?? 0 provides a fallback if the result is null or undefined.
    */
   const {
-    totalQuests,
+    activeQuests,
     inProgressQuests,
     completedQuests,
+    overdueQuests,
+    remainingEffort,
+    unestimatedQuests,
+    availableXp,
+    inProgressXp,
+    completedXp,
     potentialXp,
-    completedQuestXp,
-    totalXp,
   } = getQuestStats(quests ?? []);
 
   return (
@@ -55,48 +61,62 @@ function DashboardPage() {
             Unable to load quest statistics.
           </PanelDescription>
         ) : (
-          <StatsGrid>
-            <StatCard
-              label='Total quests'
-              value={totalQuests}
-              icon={<FiList />}
+          <>
+            <StatsGrid>
+              <StatCard
+                label={activeQuests === 1 ? "Active Quest" : "Active Quests"}
+                value={activeQuests}
+                icon={<LuClipboardList />}
+              />
+              <StatCard
+                label='In Progress'
+                value={inProgressQuests}
+                icon={<LuClock />}
+                iconColor='info'
+              />
+              <StatCard
+                label='Completed'
+                value={completedQuests}
+                icon={<LuCircleCheckBig />}
+                iconColor='success'
+              />
+              <StatCard
+                label='Overdue'
+                value={overdueQuests}
+                icon={<LuCalendarClock />}
+                iconColor={overdueQuests > 0 ? "danger" : "textMuted"}
+                valueColor={overdueQuests > 0 ? "text" : "textMuted"}
+              />
+              <StatCard
+                label='Remaining Effort'
+                value={remainingEffort}
+                icon={<LuLayers />}
+                iconColor='text'
+              />
+              <StatCard
+                label='Potential XP'
+                value={potentialXp}
+                icon={<LuSparkles />}
+                iconColor='xp'
+              />
+            </StatsGrid>
+            {unestimatedQuests > 0 && (
+              <PanelDescription>
+                Remaining effort excludes {unestimatedQuests} unestimated{" "}
+                {unestimatedQuests === 1 ? "quest" : "quests"}.
+              </PanelDescription>
+            )}
+            <QuestXpDistribution
+              availableXp={availableXp}
+              inProgressXp={inProgressXp}
+              completedXp={completedXp}
             />
-            <StatCard
-              label='In Progress'
-              value={inProgressQuests}
-              icon={<FiClock />}
-              iconColor='info'
-            />
-            <StatCard
-              label='Completed'
-              value={completedQuests}
-              icon={<FiCheckCircle />}
-              iconColor='success'
-            />
-            <StatCard
-              label='Potential XP'
-              value={potentialXp}
-              icon={<FiZap />}
-              iconColor='xp'
-            />
-            <StatCard
-              label='Earned XP'
-              value={completedQuestXp}
-              icon={<LuMedal />}
-              iconColor='gold'
-            />
-            <StatCard
-              label='Total XP'
-              value={totalXp}
-              icon={<LuSquareStack />}
-              iconColor='textMuted'
-            />
-          </StatsGrid>
+          </>
         )}
 
         <QuestLink to='/quests'>
           View quests
-          <FiArrowRight aria-hidden='true' />
+          <LuArrowRight aria-hidden='true' />
         </QuestLink>
       </DashboardPanel>
 
@@ -114,6 +134,7 @@ function DashboardPage() {
     </Column>
   );
 }
+
 const DashboardPanel = styled.section`
   display: flex;
   flex-direction: column;
