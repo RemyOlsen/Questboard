@@ -21,7 +21,6 @@ export function EditQuestForm({
   const [editForm, setEditForm] = useState<UpdateQuestRequest>({
     title: quest.title,
     description: quest.description,
-    xpReward: quest.xpReward,
     effortPoints: quest.effortPoints,
   });
 

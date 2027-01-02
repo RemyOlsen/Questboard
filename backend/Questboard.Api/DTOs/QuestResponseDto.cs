@@ -7,7 +7,6 @@ public record QuestResponseDto(
   int Id,
   string Title,
   string Description,
-  int XpReward,
   int? EffortPoints,
   QuestStatus Status,
   QuestPriority Priority,

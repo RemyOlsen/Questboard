@@ -6,7 +6,6 @@ export interface Quest {
   id: number;
   title: string;
   description: string;
-  xpReward: number;
   effortPoints: QuestEffortPoints;
   status: QuestStatus;
   priority: QuestPriority;
@@ -18,7 +17,6 @@ export interface Quest {
 export interface CreateQuestRequest {
   title: string;
   description: string;
-  xpReward: number;
   effortPoints: QuestEffortPoints;
 }
 // export type CreateQuestRequest = Omit<Quest, "id">;
@@ -26,7 +24,6 @@ export interface CreateQuestRequest {
 export interface UpdateQuestRequest {
   title: string;
   description: string;
-  xpReward: number;
   effortPoints: QuestEffortPoints;
 }
 

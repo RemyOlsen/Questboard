@@ -16,7 +16,6 @@ public static class QuestMapper
       Id: quest.Id,
       Title: quest.Title,
       Description: quest.Description,
-      XpReward: quest.XpReward,
       EffortPoints: quest.EffortPoints,
       Status: quest.Status,
       Priority: quest.Priority,

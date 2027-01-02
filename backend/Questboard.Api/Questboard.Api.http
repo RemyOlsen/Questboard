@@ -17,8 +17,7 @@ Content-Type: application/json
 {
     "title": "http quest add",
     "description": "This was made with .http",
-    "xpReward": 1000,
-    "effortPoints": 8
+    "effortPoints": null
 }
 
 ### Test invalid quest
@@ -26,9 +25,9 @@ POST {{baseUrl}}/api/quests
 Content-Type: application/json
 
 {
-    "title": "",
+    "title": "Test title",
     "description": "This quest should not be created",
-    "xpReward": 100
+    "effortPoints": 4
 }
 
 ### Delete a quest
@@ -38,14 +37,13 @@ DELETE {{baseUrl}}/api/quests/81
 DELETE {{baseUrl}}/api/quests/67
 
 ### PUT: Update an existing quest
-PUT {{baseUrl}}/api/quests/12
+PUT {{baseUrl}}/api/quests/32
 Content-Type:  application/json
 
 {
     "title": "http quest put update",
     "description": "this was edited by the .http quest gang",
-    "xpReward": 100,
-    "effortPoints": 5
+    "effortPoints": null
 }
 
 ### Update a nonexistent quest
@@ -55,7 +53,6 @@ Content-Type: application/json
 {
     "title": "Test quest",
     "description": "Testing",
-    "xpReward": 50
 }
 
 ### Update a quest with invalid data
@@ -65,7 +62,6 @@ Content-Type: application/json
 {
     "title": "",
     "description": "Testing validation",
-    "xpReward": 0
 }
 
 ### Start a quest
@@ -143,7 +139,7 @@ PATCH {{baseUrl}}/api/quests/12/priority
 Content-Type: application/json
 
 {
-    "priority": "Low"
+    "priority":"Urgent"
 }
 
 ### Invalid quest priority
@@ -161,7 +157,7 @@ Content-Type: application/json
 {}
 
 ### Assign quest deadline
-PATCH {{baseUrl}}/api/quests/12/due-date
+PATCH {{baseUrl}}/api/quests/32/due-date
 Content-Type: application/json
 
 {
@@ -169,7 +165,7 @@ Content-Type: application/json
 }
 
 ### Remove quest deadline
-PATCH {{baseUrl}}/api/quests/12/due-date
+PATCH {{baseUrl}}/api/quests/32/due-date
 Content-Type: application/json
 
 {

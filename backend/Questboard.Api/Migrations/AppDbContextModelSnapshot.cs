@@ -50,9 +50,6 @@ namespace Questboard.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("XpReward")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.ToTable("Quests");
