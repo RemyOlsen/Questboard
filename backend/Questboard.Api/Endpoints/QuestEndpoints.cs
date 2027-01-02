@@ -53,7 +53,9 @@ public static class QuestEndpoints
     // READ: GET fetches all the entries
     group.MapGet("", async (AppDbContext db) =>
     {
-      var quests = await db.Quests.ToListAsync();
+      var quests = await db.Quests
+      .OrderBy(quest => quest.Id)
+      .ToListAsync();
 
       var responses = quests
         .Select(QuestMapper.ToResponse)

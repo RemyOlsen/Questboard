@@ -58,6 +58,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Fixed deadline message overflow in narrow quest list layouts.
+- Fixed inconsistent quest ordering after updates and refreshes.
+
+### Removed
+
+- Legacy manually assigned quest XP values from API contracts, frontend types and form state.
+- Obsolete XpReward database column, replaced by server-calculated reward previews based on quest effort.
 
 ## [0.4.0] - 2026-12-26
 
