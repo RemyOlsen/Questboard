@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Questboard.Api.Data;
 using Questboard.Api.Endpoints;
+using Questboard.Api.Models;
+using Questboard.Api.Rules;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);

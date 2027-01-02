@@ -37,6 +37,9 @@ namespace Questboard.Api.Migrations
                     b.Property<DateOnly?>("DueDate")
                         .HasColumnType("date");
 
+                    b.Property<int?>("EffortPoints")
+                        .HasColumnType("integer");
+
                     b.Property<int>("Priority")
                         .HasColumnType("integer");
 
@@ -46,9 +49,6 @@ namespace Questboard.Api.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("XpReward")
-                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

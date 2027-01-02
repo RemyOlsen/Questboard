@@ -7,6 +7,9 @@
 GET {{baseUrl}}/api/quests
 Accept: application/json
 
+### Get reward preview
+GET {{baseUrl}}/api/quests/reward-preview?effortPoints=5
+
 ### Create a quest
 POST {{baseUrl}}/api/quests
 Content-Type: application/json
@@ -14,10 +17,7 @@ Content-Type: application/json
 {
     "title": "http quest add",
     "description": "This was made with .http",
-    "xpReward": 1000,
-    "status": "Todo",
-    "priority": "Low",
-    "dueDate": "2027-01-01"
+    "effortPoints": null
 }
 
 ### Test invalid quest
@@ -25,9 +25,9 @@ POST {{baseUrl}}/api/quests
 Content-Type: application/json
 
 {
-    "title": "",
+    "title": "Test title",
     "description": "This quest should not be created",
-    "xpReward": 100
+    "effortPoints": 4
 }
 
 ### Delete a quest
@@ -37,15 +37,13 @@ DELETE {{baseUrl}}/api/quests/81
 DELETE {{baseUrl}}/api/quests/67
 
 ### PUT: Update an existing quest
-PUT {{baseUrl}}/api/quests/2
+PUT {{baseUrl}}/api/quests/32
 Content-Type:  application/json
 
 {
-    "title": "Don't delete",
-    "description": "Please save me",
-    "xpReward": 1000,
-    "status": "Todo",
-    "priority": 0
+    "title": "http quest put update",
+    "description": "this was edited by the .http quest gang",
+    "effortPoints": null
 }
 
 ### Update a nonexistent quest
@@ -55,7 +53,6 @@ Content-Type: application/json
 {
     "title": "Test quest",
     "description": "Testing",
-    "xpReward": 50
 }
 
 ### Update a quest with invalid data
@@ -65,7 +62,6 @@ Content-Type: application/json
 {
     "title": "",
     "description": "Testing validation",
-    "xpReward": 0
 }
 
 ### Start a quest
@@ -97,7 +93,7 @@ PATCH {{baseUrl}}/api/quests/1/status
 Content-Type: application/json
 
 {
-  "status": "Todo"
+  "status": "InProgress"
 }
 
 ### Invalid status name
@@ -123,7 +119,7 @@ Content-Type: application/json
 {}
 
 ### Null status
-PATCH {{baseUrl}}/api/quests/1/status
+PATCH {{baseUrl}}/api/quests/12/status
 Content-Type: application/json
 
 {
@@ -139,11 +135,11 @@ Content-Type: application/json
 }
 
 ### Update quest priority
-PATCH {{baseUrl}}/api/quests/2/priority
+PATCH {{baseUrl}}/api/quests/12/priority
 Content-Type: application/json
 
 {
-    "priority": "High"
+    "priority":"Urgent"
 }
 
 ### Invalid quest priority
@@ -161,7 +157,7 @@ Content-Type: application/json
 {}
 
 ### Assign quest deadline
-PATCH {{baseUrl}}/api/quests/1/due-date
+PATCH {{baseUrl}}/api/quests/32/due-date
 Content-Type: application/json
 
 {
@@ -169,7 +165,7 @@ Content-Type: application/json
 }
 
 ### Remove quest deadline
-PATCH {{baseUrl}}/api/quests/1/due-date
+PATCH {{baseUrl}}/api/quests/32/due-date
 Content-Type: application/json
 
 {

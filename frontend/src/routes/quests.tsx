@@ -12,8 +12,17 @@ import PageHeader from "../components/ui/PageHeader";
 import StatCard from "../components/ui/StatCard";
 import { getQuestStats } from "../utils/questStats";
 
-import { FiPlus, FiList, FiZap, FiClock, FiCheckCircle } from "react-icons/fi";
-import { LuScrollText, LuSquareStack, LuMedal } from "react-icons/lu";
+import {
+  LuScrollText,
+  LuClipboardList,
+  LuClock,
+  LuCircleCheckBig,
+  LuCalendarClock,
+  LuLayers,
+  LuSparkles,
+  LuPlus,
+} from "react-icons/lu";
+import { QuestXpDistribution } from "../components/QuestXpDistribution";
 
 export const Route = createFileRoute("/quests")({
   component: RouteComponent,
@@ -67,11 +76,16 @@ function RouteComponent() {
 
   const {
     totalQuests,
+    activeQuests,
     inProgressQuests,
     completedQuests,
+    overdueQuests,
+    remainingEffort,
+    unestimatedQuests,
+    availableXp,
+    inProgressXp,
+    completedXp,
     potentialXp,
-    completedQuestXp,
-    totalXp,
   } = getQuestStats(quests);
 
   return (
@@ -81,44 +95,62 @@ function RouteComponent() {
         description='Manage your tasks and make progress.'
         actions={
           <Button $variant='primary' type='button' onClick={handleOpenCreate}>
-            <FiPlus />
+            <LuPlus />
             Add Quest
           </Button>
         }
       />
       <StatsGrid>
-        <StatCard label='Total quests' value={totalQuests} icon={<FiList />} />
+        <StatCard
+          label={activeQuests === 1 ? "Active Quest" : "Active Quests"}
+          value={activeQuests}
+          icon={<LuClipboardList />}
+        />
         <StatCard
           label='In Progress'
           value={inProgressQuests}
-          icon={<FiClock />}
+          icon={<LuClock />}
           iconColor='info'
         />
         <StatCard
           label='Completed'
           value={completedQuests}
-          icon={<FiCheckCircle />}
+          icon={<LuCircleCheckBig />}
           iconColor='success'
+        />
+        <StatCard
+          label='Overdue'
+          value={overdueQuests}
+          icon={<LuCalendarClock />}
+          iconColor={overdueQuests > 0 ? "danger" : "textMuted"}
+          valueColor={overdueQuests > 0 ? "text" : "textMuted"}
+        />
+        <StatCard
+          label='Remaining Effort'
+          value={remainingEffort}
+          icon={<LuLayers />}
+          iconColor='text'
         />
         <StatCard
           label='Potential XP'
           value={potentialXp}
-          icon={<FiZap />}
+          icon={<LuSparkles />}
           iconColor='xp'
         />
-        <StatCard
-          label='Earned XP'
-          value={completedQuestXp}
-          icon={<LuMedal />}
-          iconColor='gold'
-        />
-        <StatCard
-          label='Total XP'
-          value={totalXp}
-          icon={<LuSquareStack />}
-          iconColor='textMuted'
-        />
       </StatsGrid>
+
+      {unestimatedQuests > 0 && (
+        <PanelDescription>
+          Remaining effort excludes {unestimatedQuests} unestimated{" "}
+          {unestimatedQuests === 1 ? "quest" : "quests"}.
+        </PanelDescription>
+      )}
+
+      <QuestXpDistribution
+        availableXp={availableXp}
+        inProgressXp={inProgressXp}
+        completedXp={completedXp}
+      />
 
       <Modal
         isOpen={isCreateModalOpen}
@@ -155,7 +187,7 @@ function RouteComponent() {
             </EmptyStateDescription>
 
             <Button type='button' onClick={handleOpenCreate}>
-              <FiPlus />
+              <LuPlus />
               Create your first quest
             </Button>
           </EmptyState>
@@ -166,6 +198,13 @@ function RouteComponent() {
     </Column>
   );
 }
+
+const PanelDescription = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  line-height: 1.5;
+`;
 
 const StatsGrid = styled.div`
   display: grid;

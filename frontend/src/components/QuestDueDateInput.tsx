@@ -59,6 +59,9 @@ export function QuestDueDateInput({
 
 const InputContainer = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
 
@@ -67,6 +70,7 @@ const InputContainer = styled.div`
 `;
 
 const DateInput = styled(Input)<{ $deadlineState: QuestDeadlineState }>`
+  width: auto;
   font: inherit;
   cursor: pointer;
 

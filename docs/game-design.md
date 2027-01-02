@@ -24,11 +24,11 @@ flowchart TD
 
 ### Three reasons to come back
 
-| Rhythm | What the player experiences |
-| --- | --- |
-| Minutes to hours | Finish a task, collect a reward or upgrade a weapon. |
-| Days to weeks | Learn a talent, defeat a boss or reach a new region. |
-| Months | Develop a build, complete collections and contribute to a guild. |
+| Rhythm           | What the player experiences                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| Minutes to hours | Finish a task, collect a reward or upgrade a weapon.             |
+| Days to weeks    | Learn a talent, defeat a boss or reach a new region.             |
+| Months           | Develop a build, complete collections and contribute to a guild. |
 
 ### Design principles
 
@@ -40,28 +40,28 @@ Keep the board fully usable with the game switched off. Never lock planning, col
 
 At 09:00, collect the overnight loot, upgrade a weapon and send the adventurer into Whispering Woods. Add five real tasks to the board. The preview shows the base rewards for finishing them.
 
-| Quest | Effort | XP | Gold | Supplies |
-| --- | --- | --- | --- | --- |
-| Implement quest completion | Large | 150 | 75 | 3 |
-| Write backend tests | Medium | 100 | 50 | 2 |
-| Update the changelog | Tiny | 50 | 25 | 1 |
-| Practice drawing | Medium | 100 | 50 | 2 |
-| Exercise | Small | 75 | 40 | 1 |
-| Daily total |  | 475 | 240 | 9 |
+| Quest                      | Effort | XP  | Gold | Supplies |
+| -------------------------- | ------ | --- | ---- | -------- |
+| Implement quest completion | Large  | 150 | 75   | 3        |
+| Write backend tests        | Medium | 100 | 50   | 2        |
+| Update the changelog       | Tiny   | 50  | 25   | 1        |
+| Practice drawing           | Medium | 100 | 50   | 2        |
+| Exercise                   | Small  | 75  | 40   | 1        |
+| Daily total                |        | 475 | 240  | 9        |
 
-### 10:30  /  First completion
+### 10:30 / First completion
 
 Finish the completion endpoint. A small notification confirms 150 Adventurer XP, 75 gold and three supplies. The adventurer keeps fighting while the player moves on to testing. No modal needs dismissing.
 
-### 13:00  /  A lunchtime decision
+### 13:00 / A lunchtime decision
 
 The adventurer reached Combat Level 8 and found a rare sword. Equip it and choose between a longer expedition and saving supplies for a dungeon.
 
-### 17:00  /  A new talent
+### 17:00 / A new talent
 
 Finishing the development tasks earns enough XP for a level. Choose a lasting benefit such as 5% more quest gold, 10% more attack or 10% better material discovery.
 
-### 21:00  /  A new destination
+### 21:00 / A new destination
 
 Drawing practice and exercise finish the day’s plan. A weekly goal unlocks a chest. Upgrade equipment, challenge a boss and send the adventurer into the newly opened region overnight.
 
@@ -77,16 +77,16 @@ Implement user authentication. Add registration, login and protected endpoints. 
 
 ### Starting reward table
 
-| Effort | Points | Example | XP | Gold | Supplies |
-| --- | --- | --- | --- | --- | --- |
-| Unestimated | — | Capture a quick task | 50 | 25 | 1 |
-| Tiny | 1 | Fix a typo | 50 | 25 | 1 |
-| Small | 2 | Build a button | 75 | 40 | 1 |
-| Medium | 3 | Implement a form | 100 | 50 | 2 |
-| Large | 5 | Add quest editing | 150 | 75 | 3 |
-| Very Large | 8 | Add drag and drop | 200 | 100 | 4 |
-| Huge | 13 | Add authentication | 275 | 140 | 5 |
-| Epic | 21 | Deliver a major feature | 350 | 175 | 6 |
+| Effort      | Points | Example                 | XP  | Gold | Supplies |
+| ----------- | ------ | ----------------------- | --- | ---- | -------- |
+| Unestimated | —      | Capture a quick task    | 50  | 25   | 1        |
+| Tiny        | 1      | Fix a typo              | 50  | 25   | 1        |
+| Small       | 2      | Build a button          | 75  | 40   | 1        |
+| Medium      | 3      | Implement a form        | 100 | 50   | 2        |
+| Large       | 5      | Add quest editing       | 150 | 75   | 3        |
+| Very Large  | 8      | Add drag and drop       | 200 | 100  | 4        |
+| Huge        | 13     | Add authentication      | 275 | 140  | 5        |
+| Epic        | 21     | Deliver a major feature | 350 | 175  | 6        |
 
 ### Why the curve flattens
 
@@ -100,12 +100,12 @@ Five Tiny quests still earn 250 XP against 150 for one Large quest. Breaking wor
 
 The first valid completion of an ordinary quest grants its reward. The player can correct mistakes, reopen work and tidy the board without losing anything already earned.
 
-| State | Board meaning | Game behaviour |
-| --- | --- | --- |
-| Todo | Planned work | Show the reward preview. Creation pays nothing. |
-| InProgress | Active work | Offer optional focus sessions. Changing state pays nothing. |
-| Completed | Finished work | Grant rewards once and show a brief confirmation. |
-| Archived | Hidden from active work | Retain history and all previous rewards. |
+| State      | Board meaning           | Game behaviour                                              |
+| ---------- | ----------------------- | ----------------------------------------------------------- |
+| Todo       | Planned work            | Show the reward preview. Creation pays nothing.             |
+| InProgress | Active work             | Offer optional focus sessions. Changing state pays nothing. |
+| Completed  | Finished work           | Grant rewards once and show a brief confirmation.           |
+| Archived   | Hidden from active work | Retain history and all previous rewards.                    |
 
 ### Reopening and recurring work
 
@@ -129,11 +129,11 @@ A future 25-minute focus session could grant 10% faster combat for 30 minutes. L
 
 Real-world accomplishments build an Adventurer level. Automatic battles build a Combat level. Equipment gives players a way to spend the resources they earn from both activities.
 
-| Progression | Main source | What changes |
-| --- | --- | --- |
-| Adventurer | Real-world quest XP | Permanent unlocks and talent choices |
-| Combat | Defeated enemies | Health, attack and defence |
-| Equipment | Gold, loot and materials | Gear, build choices and combat effectiveness |
+| Progression | Main source              | What changes                                 |
+| ----------- | ------------------------ | -------------------------------------------- |
+| Adventurer  | Real-world quest XP      | Permanent unlocks and talent choices         |
+| Combat      | Defeated enemies         | Health, attack and defence                   |
+| Equipment   | Gold, loot and materials | Gear, build choices and combat effectiveness |
 
 ### Why choose a hybrid?
 
@@ -145,8 +145,8 @@ The hybrid gives immediate progress and a choice about what to buy or explore. S
 
 XP needed for the next Adventurer level = 250 + (current level - 1) × 100.
 
-| Current level | 1 | 2 | 3 | 5 | 10 | 20 | 50 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Current level | 1   | 2   | 3   | 5   | 10    | 20    | 50    |
+| ------------- | --- | --- | --- | --- | ----- | ----- | ----- |
 | XP to advance | 250 | 350 | 450 | 650 | 1,150 | 2,150 | 5,150 |
 
 Five Medium quests earn 500 base XP. Starting at level 1, that gives a player level 2 with 250 of the next 350 XP already earned. Carry excess XP across level boundaries.
@@ -161,13 +161,13 @@ Level 1 opens basic adventures, 2 the equipment shop, 3 expeditions, 5 a first t
 
 Expedition supplies give real-world tasks a concrete effect on the next adventure. Basic combat stays free. Even after a quiet week, the player can return to a character who has been active.
 
-| Activity | Cost | Main reward |
-| --- | --- | --- |
-| Patrol | Free | Basic combat XP and common loot |
-| Expedition | Supplies | Faster progress and better materials |
-| Dungeon | Supplies | Rare gear and special encounters |
-| Boss encounter | Unlock requirements | New regions and distinctive loot |
-| Gathering | Free | Crafting materials |
+| Activity       | Cost                | Main reward                          |
+| -------------- | ------------------- | ------------------------------------ |
+| Patrol         | Free                | Basic combat XP and common loot      |
+| Expedition     | Supplies            | Faster progress and better materials |
+| Dungeon        | Supplies            | Rare gear and special encounters     |
+| Boss encounter | Unlock requirements | New regions and distinctive loot     |
+| Gathering      | Free                | Crafting materials                   |
 
 ### What five supplies buy
 
@@ -187,11 +187,11 @@ Test uncapped progression alongside a 12- or 24-hour limit. A cap could become u
 
 Offer upgrades that change how players spend their time. Someone preparing for a boss might invest in defence. Another player might prefer collecting rare materials for crafting.
 
-| Talent path | Early choices | Long-term appeal |
-| --- | --- | --- |
-| Warrior | Health and attack | Boss damage and critical hits |
-| Explorer | Shorter expeditions and extra materials | Rare loot and longer offline adventures |
-| Artisan | Lower crafting and upgrade costs | Better gear and dismantling returns |
+| Talent path | Early choices                           | Long-term appeal                        |
+| ----------- | --------------------------------------- | --------------------------------------- |
+| Warrior     | Health and attack                       | Boss damage and critical hits           |
+| Explorer    | Shorter expeditions and extra materials | Rare loot and longer offline adventures |
+| Artisan     | Lower crafting and upgrade costs        | Better gear and dismantling returns     |
 
 ### Permanent upgrades
 
@@ -201,14 +201,14 @@ Cap combined quest bonuses to keep progression manageable. Put stronger effects 
 
 ### A first route through the world
 
-| Region | Encounters | Boss |
-| --- | --- | --- |
-| Greenvale Meadows | Slimes and wolves | The Thornback |
-| Whispering Woods | Sprites and corrupted treants | The Hollow Warden |
-| Emberfall Mines | Golems and cave beasts | The Molten King |
-| Frostveil Peaks | Ice spirits and frost wolves | The Pale Huntress |
-| Sunken Ruins | Drowned knights and sea creatures | The Abyssal Sentinel |
-| Astral Citadel | Celestial guardians | The Fallen Star |
+| Region            | Encounters                        | Boss                 |
+| ----------------- | --------------------------------- | -------------------- |
+| Greenvale Meadows | Slimes and wolves                 | The Thornback        |
+| Whispering Woods  | Sprites and corrupted treants     | The Hollow Warden    |
+| Emberfall Mines   | Golems and cave beasts            | The Molten King      |
+| Frostveil Peaks   | Ice spirits and frost wolves      | The Pale Huntress    |
+| Sunken Ruins      | Drowned knights and sea creatures | The Abyssal Sentinel |
+| Astral Citadel    | Celestial guardians               | The Fallen Star      |
 
 Give each region materials, equipment, collectibles and a piece of local history. A boss marks the end of a region and opens the next destination.
 
@@ -220,14 +220,14 @@ Let players define a sustainable rhythm. A four-day weekly goal can be met on Mo
 
 ### Optional objectives
 
-| Rhythm | Example objective | Possible reward |
-| --- | --- | --- |
-| Daily | Finish the first quest of the day | Small chest |
-| Daily | Finish three quests | 50 bonus gold |
-| Daily | Complete a focus session or planned quest | Temporary buff or crafting material |
-| Weekly | Complete quests on three days | Expedition chest |
-| Weekly | Finish ten quests | Rare materials |
-| Weekly | Reach a milestone or personal goal | Cosmetic progress or Adventurer XP |
+| Rhythm | Example objective                         | Possible reward                     |
+| ------ | ----------------------------------------- | ----------------------------------- |
+| Daily  | Finish the first quest of the day         | Small chest                         |
+| Daily  | Finish three quests                       | 50 bonus gold                       |
+| Daily  | Complete a focus session or planned quest | Temporary buff or crafting material |
+| Weekly | Complete quests on three days             | Expedition chest                    |
+| Weekly | Finish ten quests                         | Rare materials                      |
+| Weekly | Reach a milestone or personal goal        | Cosmetic progress or Adventurer XP  |
 
 Show only a few objectives at once. Preserve lifetime milestones at 10, 50, 100 and 365 productive days. Missing a day never erases the record.
 
@@ -247,15 +247,15 @@ A team could build a guild hall, unlock decorations, fund expeditions and challe
 
 The backend owns validation and reward calculations. The frontend sends the player’s planning choices, displays a preview and reports the server’s result. The player never submits an amount of XP to award.
 
-| Proposed record | Responsibility |
-| --- | --- |
-| Quest | Current task details, optional EffortPoints and completion time |
-| QuestCompletion | Historical completion of a quest or recurring occurrence |
-| Player | Character levels, progression and resource balances |
-| RewardTransaction | Actual amounts granted and the event that earned them |
-| Adventure | Selected activity and the last processed interval |
-| Equipment / PlayerEquipment | Gear definitions and individual ownership |
-| PlayerSkill | Personal activity progression |
+| Proposed record             | Responsibility                                                  |
+| --------------------------- | --------------------------------------------------------------- |
+| Quest                       | Current task details, optional EffortPoints and completion time |
+| QuestCompletion             | Historical completion of a quest or recurring occurrence        |
+| Player                      | Character levels, progression and resource balances             |
+| RewardTransaction           | Actual amounts granted and the event that earned them           |
+| Adventure                   | Selected activity and the last processed interval               |
+| Equipment / PlayerEquipment | Gear definitions and individual ownership                       |
+| PlayerSkill                 | Personal activity progression                                   |
 
 ### Safe completion after accounts exist
 
@@ -276,26 +276,39 @@ If excessive splitting becomes common, test a daily rate of 100% on the first 1,
 
 Build the planning experience first. Delay real payouts until each reward has an identified player. These release targets describe a possible sequence and can change as the project evolves.
 
-| Target | Scope |
-| --- | --- |
-| v0.5.0 | Quest management. Status, priority, due dates and deadline indicators are in place. Add effort, completion tracking, previews, updated statistics, filtering and sorting. |
-| v0.6.0 | Kanban board, drag and drop, search, grouping and organization. |
-| v0.7.0 | Accounts, profiles, authentication, protected endpoints, preferences and quest ownership. |
-| v0.8.0 | Player creation, persistent Adventurer XP, levels, gold, reward transactions, notifications and character overview. |
-| v0.9.0 | Idle combat, attributes, monsters, Combat XP, offline progress and a first region with a boss. |
-| v0.10.0 | Equipment, inventory, shop, upgrades, expedition supplies and more regions. |
-| Later | Talents, personal skills, focus sessions, achievements, recurring quests, crafting, companions, guilds and cooperative encounters. |
+| Target  | Scope                                                                                                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v0.5.0  | Quest management. Status, priority, due dates and deadline indicators are in place. Add effort, completion tracking, previews, updated statistics, filtering and sorting. |
+| v0.6.0  | Kanban board, drag and drop, search, grouping and organization.                                                                                                           |
+| v0.7.0  | Accounts, profiles, authentication, protected endpoints, preferences and quest ownership.                                                                                 |
+| v0.8.0  | Player creation, persistent Adventurer XP, levels, gold, reward transactions, notifications and character overview.                                                       |
+| v0.9.0  | Idle combat, attributes, monsters, Combat XP, offline progress and a first region with a boss.                                                                            |
+| v0.10.0 | Equipment, inventory, shop, upgrades, expedition supplies and more regions.                                                                                               |
+| Later   | Talents, personal skills, focus sessions, achievements, recurring quests, crafting, companions, guilds and cooperative encounters.                                        |
 
-### First PR  /  feat/quest-effort
+### First PR / feat/quest-effort
 
 Branch from dev. Add nullable integer EffortPoints. Preserve existing XpReward values during migration. A stored 100 XP has no reliable conversion to effort. Validate null or one of 1, 2, 3, 5, 8, 13 and 21. Update request DTOs, endpoints, reward previews, both forms, quest displays and statistics before retiring manual XP.
 
-### Second PR  /  feat/quest-completion
+### Second PR / feat/quest-completion
 
 Bring the prepared branch up to date with dev after the first merge. Add a nullable CompletedAt timestamp and update the existing status endpoint. Define reopening and archive behaviour. Keep current completion time separate from future reward eligibility.
 
 ### Verification before release
 
 Introduce automated tests and CI early. Check empty and existing databases, invalid effort, unestimated quests, reopening and archiving. Once payouts exist, test double-clicks, concurrent requests, later edits, deletion and balance changes. Verify that replaying an offline interval pays nothing twice.
+
+## 11. Future Development Tooling
+
+### Developer Tools — Effects Lab
+
+An internal visual effects editor for designing, previewing and configuring reusable animations and particle systems.
+
+- [ ] Configurable particle generation and animation
+- [ ] Interactive particle editor
+- [ ] Bézier curve editor
+- [ ] Effect presets and configuration export
+- [ ] Performance and reduced-motion previews
+- [ ] Optional administrator integration after authentication
 
 > The first playable milestone is a useful board with honest estimates. A player should be able to finish a quest, understand its reward and return to work without opening the game.

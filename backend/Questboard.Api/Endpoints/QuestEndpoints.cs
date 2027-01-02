@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Questboard.Api.Data;
 using Questboard.Api.DTOs;
 using Questboard.Api.Models;
+using Questboard.Api.Rules;
+using Questboard.Api.Mappers;
 
 namespace Questboard.Api.Endpoints;
 
@@ -25,17 +27,17 @@ public static class QuestEndpoints
         return Results.BadRequest("Quest Title is required");
       }
 
-      if (request.XpReward <= 0)
+      if (!QuestEffortRules.IsValid(request.EffortPoints))
       {
-        Console.WriteLine($"Error: Xp Reward must be greater than zero.");
-        return Results.BadRequest("Xp Reward must be greater than zero.");
+        Console.WriteLine($"Error: Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
+        return Results.BadRequest("Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
       }
 
       var quest = new Quest
       {
         Title = request.Title.Trim(),
         Description = request.Description?.Trim() ?? string.Empty,
-        XpReward = request.XpReward,
+        EffortPoints = request.EffortPoints
       };
 
       Console.WriteLine(quest);
@@ -43,15 +45,21 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Created($"/api/quests/{quest.Id}", quest);
+      return Results.Created($"/api/quests/{quest.Id}",
+        QuestMapper.ToResponse(quest)
+      );
     });
     
-    // READ: FETCHes all the entries
+    // READ: GET fetches all the entries
     group.MapGet("", async (AppDbContext db) =>
     {
       var quests = await db.Quests.ToListAsync();
 
-      return Results.Ok(quests);
+      var responses = quests
+        .Select(QuestMapper.ToResponse)
+        .ToList();
+
+      return Results.Ok(responses);
     });
 
     // UPDATE: PUT endpoint
@@ -74,19 +82,20 @@ public static class QuestEndpoints
         return Results.BadRequest("Quest title is required.");
       }
 
-      if (request.XpReward <= 0)
+      
+      if (!QuestEffortRules.IsValid(request.EffortPoints))
       {
-        Console.WriteLine("Error: XpReward must be greater than zero.");
-        return Results.BadRequest("XpReward must be greater than zero.");
+        Console.WriteLine($"Error: Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
+        return Results.BadRequest("Effort points must be 1, 2, 3, 5, 8, 13, 21 or null");
       }
 
       quest.Title = request.Title.Trim();
       quest.Description = request.Description?.Trim() ?? string.Empty;
-      quest.XpReward = request.XpReward;
+      quest.EffortPoints = request.EffortPoints;
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
 
     // DELETE the entry
@@ -107,6 +116,7 @@ public static class QuestEndpoints
       return Results.NoContent();
     });
 
+    // PATCH: updates the status
     group.MapPatch("/{id:int}/status", async (
       int id,
       UpdateQuestStatusDto request,
@@ -128,9 +138,11 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
 
+
+    // PATCH: updates the priority
     group.MapPatch("/{id:int}/priority", async (
       int id,
       UpdateQuestPriorityDto request,
@@ -152,9 +164,11 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
     });
 
+
+    // PATCH: updates the due-date
     group.MapPatch("/{id:int}/due-date", async (
       int id,
       UpdateQuestDueDateDto request,
@@ -171,7 +185,19 @@ public static class QuestEndpoints
 
       await db.SaveChangesAsync();
 
-      return Results.Ok(quest);
+      return Results.Ok(QuestMapper.ToResponse(quest));
+    });
+
+    group.MapGet("/reward-preview", (int? effortPoints) =>
+    {
+      if (!QuestEffortRules.IsValid(effortPoints))
+      {
+        return Results.BadRequest("Invalid effort points.");
+      }
+
+      var rewardPreview = QuestRewardCalculator.Calculate(effortPoints);
+
+      return Results.Ok(rewardPreview);
     });
   }
 }

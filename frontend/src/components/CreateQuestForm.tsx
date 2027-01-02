@@ -20,7 +20,7 @@ export function CreateQuestForm({
   const [createForm, setCreateForm] = useState<CreateQuestRequest>({
     title: "",
     description: "",
-    xpReward: 50,
+    effortPoints: null,
   });
 
   const createMutation = useCreateQuest();

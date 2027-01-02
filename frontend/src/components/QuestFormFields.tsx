@@ -2,13 +2,12 @@ import FormField from "./ui/FormField";
 import Column from "../styles/layout/Column";
 import Input from "./ui/Input";
 import Textarea from "./ui/Textarea";
+import type { CreateQuestRequest } from "../types/quest";
+import { QuestEffortPicker } from "./QuestEffortPicker";
+import { QuestRewardPreview } from "./QuestRewardPreview";
 
 interface QuestFormFieldProps {
-  values: {
-    title: string;
-    description: string;
-    xpReward: number;
-  };
+  values: CreateQuestRequest;
 
   placeholders?: {
     title?: string;
@@ -61,22 +60,18 @@ export function QuestFormFields({
         />
       </FormField>
 
-      <FormField>
-        XP Reward:
-        <Input
-          type='number'
-          value={values.xpReward}
-          onChange={(event) =>
-            onChange({
-              ...values,
-              xpReward: Number(event.target.value),
-            })
-          }
-          disabled={disabled}
-          min={1}
-          required
-        />
-      </FormField>
+      <QuestEffortPicker
+        value={values.effortPoints}
+        onChange={(effortPoints) =>
+          onChange({
+            ...values,
+            effortPoints,
+          })
+        }
+        disabled={disabled}
+      />
+
+      <QuestRewardPreview effortPoints={values.effortPoints} />
     </Column>
   );
 }
